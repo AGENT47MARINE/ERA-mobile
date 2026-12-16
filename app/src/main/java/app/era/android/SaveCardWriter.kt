@@ -81,7 +81,7 @@ object SaveCardWriter {
             if (System.currentTimeMillis() >= until) break      // the night's budget is spent; the rest wait for tomorrow
             val said = withContext(Dispatchers.IO) { EraSql(app.db).one("SELECT transcript FROM reel_reads WHERE save_id = ?", p.saveId)?.get("transcript") as String? }
             val sources = buildMap { put("caption", p.text); p.title?.let { put("page", it) }; p.page?.let { put("page_text", it.take(2500)) }; said?.takeIf { it.isNotBlank() }?.let { put("said", it) } }
-            val reply = runCatching { app.ml.get().generateJson(MODEL, SaveCards.prompt(sources, label(p.url), today), SaveCards.SCHEMA, 700) }.getOrNull()
+            val reply = runCatching { app.ml.get().generateJson(MODEL, SaveCards.prompt(sources, label(p.url), today), SaveCards.SCHEMA, SaveCards.TOKENS) }.getOrNull()
                 ?: break
             if (Regex(""""error"\s*:\s*"(no_runtime|no_model|load_failed)"""").containsMatchIn(reply)) break
             val card = SaveCards.fromModel(reply, sources, MODEL) ?: SaveCards.rules(p.text, p.title, p.url, today)

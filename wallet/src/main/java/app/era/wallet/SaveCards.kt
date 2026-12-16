@@ -95,7 +95,24 @@ Reply with JSON only."""
     }
 
     /** Keeps what the sources support (laptop `ground()`). */
-    fun ground(raw: JSONObject, sources: Map<String, String>): Map<String, Field> {
+    private val NAME_FIELDS = setOf("place_name", "city", "country", "organiser")
+
+    /** A name: has letters, no currency sign, and (for city and country) no digits at all. */
+    private fun nameLike(f: String, v: String): Boolean =
+        v.any { it.isLetter() } && !Regex("""[₹$€£¥]|\b(?:rs|inr|usd)\.?\s*\d""", RegexOption.IGNORE_CASE).containsMatchIn(v) &&
+            (if (f == "city" || f == "country") v.none { it.isDigit() } else v.count { it.isDigit() } * 2 < v.count { it.isLetter() }) &&
+            !Regex("""^\d{1,2}(?::\d{2})?\s*(?:am|pm)$""", RegexOption.IGNORE_CASE).matches(v)
+
+    /** Posts rarely write the year: when the sources don't, the date is the next such day on or after [today]. */
+    private fun withYear(iso: String, allText: String, today: LocalDate): String {
+        val d = LocalDate.parse(iso)
+        if (Regex("""\b${d.year}\b""").containsMatchIn(allText) || Regex("""\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2}\b""").containsMatchIn(allText)) return iso
+        fun at(y: Int) = runCatching { LocalDate.of(y, d.month, d.dayOfMonth) }.getOrNull()
+        val next = at(today.year)?.takeIf { !it.isBefore(today) } ?: at(today.year + 1) ?: at(today.year + 2) ?: d
+        return next.toString()
+    }
+
+    fun ground(raw: JSONObject, sources: Map<String, String>, today: LocalDate = LocalDate.now()): Map<String, Field> {
         val norms = sources.filterValues { it.isNotBlank() }.mapValues { Text.norm(it.value) }
         val allNorm = norms.values.joinToString("")
         val allText = sources.values.filter { it.isNotBlank() }.joinToString("\n")
@@ -112,9 +129,11 @@ Reply with JSON only."""
                 "link" -> Regex("""^(https?://)?[\w.-]+\.[a-z]{2,}(/\S*)?$""", RegexOption.IGNORE_CASE).matches(value) &&
                     Text.norm(value) in allNorm && '/' in value.substringAfter("//").trim('/')
                 "price" -> numbers(value).let { it.isNotEmpty() && (if (qOk) numbers(quote) else numbers(allText)).containsAll(it) }
+                in NAME_FIELDS -> nameLike(f, value) && Text.norm(value).let { vn -> vn.length >= 2 && ((qOk && vn in Text.norm(quote)) || (vn.length >= 3 && vn in allNorm)) }
                 else -> Text.norm(value).let { vn -> vn.length >= 2 && ((qOk && vn in Text.norm(quote)) || (vn.length >= 3 && vn in allNorm)) }
             }
-            if (ok) kept[f] = Field(value.take(200), quote.take(240), where(quote) ?: where(value) ?: "caption")
+            val v = if (ok && (f == "event_date" || f == "deadline")) withYear(value, allText, today) else value
+            if (ok) kept[f] = Field(v.take(200), quote.take(240), where(quote) ?: where(value) ?: "caption")
         }
         return kept
     }
@@ -122,6 +141,10 @@ Reply with JSON only."""
     // -- tapped reels read at night with their frames and sound (reel pipeline design §5.3) --------------------------------
 
     private const val SHORT = 200
+
+    /** Reply room: the laptop bench needed 900 tokens for nine fields with quotes; a reel card adds two lines. */
+    const val TOKENS = 900
+    const val REEL_TOKENS = 1100
 
     /** [SCHEMA] plus one line on what the frames show and one on what is said. */
     val REEL_SCHEMA: String = JSONObject(SCHEMA).apply {
@@ -139,14 +162,14 @@ Reply with JSON only."""
     }
 
     /** The card (grounded as in [fromModel]), what the frames show, and what is said; null when unusable. */
-    fun fromReel(reply: String, sources: Map<String, String>, writer: String): Triple<Moment, String, String>? {
-        val m = fromModel(reply, sources, writer) ?: return null
+    fun fromReel(reply: String, sources: Map<String, String>, writer: String, today: LocalDate = LocalDate.now()): Triple<Moment, String, String>? {
+        val m = fromModel(reply, sources, writer, today) ?: return null
         val raw = runCatching { JSONObject(reply) }.getOrNull() ?: return null
         return Triple(m, raw.optString("shown").trim().take(SHORT), raw.optString("said").trim().take(SHORT))
     }
 
     /** The model's reply, grounded; null when it isn't a usable card. */
-    fun fromModel(reply: String, sources: Map<String, String>, writer: String): Moment? {
+    fun fromModel(reply: String, sources: Map<String, String>, writer: String, today: LocalDate = LocalDate.now()): Moment? {
         val raw = runCatching { JSONObject(reply) }.getOrNull() ?: return null
         if (raw.has("error")) return null
         val title = raw.optString("title").trim().split(Regex("\\s+")).take(10).joinToString(" ")
@@ -158,7 +181,7 @@ Reply with JSON only."""
         val tags = raw.optJSONArray("tags")?.let { a -> (0 until a.length()).map { a.optString(it).trim().lowercase() } }.orEmpty()
             .filter { it.length in 2..24 && it !in PLACEHOLDER_TAGS }.distinct().take(8)
         return Moment(raw.optString("kind").takeIf { it in KINDS } ?: "other", title, raw.optString("summary").trim().take(300),
-            ground(raw, sources), places, tags, raw.optString("why_guess").takeIf { it in WHY_GUESS } ?: "curious", writer)
+            ground(raw, sources, today), places, tags, raw.optString("why_guess").takeIf { it in WHY_GUESS } ?: "curious", writer)
     }
 
     private val KIND_BY_HOST = listOf("maps.google" to "place", "goo.gl/maps" to "place", "zomato" to "food", "swiggy" to "food",

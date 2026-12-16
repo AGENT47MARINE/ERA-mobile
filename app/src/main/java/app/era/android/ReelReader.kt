@@ -24,7 +24,6 @@ object ReelReader {
     val FALLBACK = listOf(Step("text+vision", 4, 448), Step("text+vision", 2, 448), Step("text+vision", 2, 336), Step("text+vision", 1, 336))
     const val STEP = 0
     private const val SPEECH_TOKENS = 400
-    private const val CARD_TOKENS = 700
 
     /** Reels get at most half of what is left of the night (design §5.2). */
     fun budgetUntil(start: Long, leftMinutes: Double): Long = start + (leftMinutes * 30_000).toLong()
@@ -95,7 +94,7 @@ object ReelReader {
                 val prompt = SaveCards.reelPrompt(sources, frames.size, SaveCardWriter.label(row["url"] as String?), today)
                 entries.forEach { q.bump(it) }   // counted before the call, as above
                 val fds = MediaPipe.send(frames)
-                val reply = try { runCatching { app.ml.get().generateMedia(set, prompt, SaveCards.REEL_SCHEMA, CARD_TOKENS, fds) }.getOrNull() }
+                val reply = try { runCatching { app.ml.get().generateMedia(set, prompt, SaveCards.REEL_SCHEMA, SaveCards.REEL_TOKENS, fds) }.getOrNull() }
                     finally { fds.forEach { runCatching { it.close() } } }
                 val code = reply?.let { errorCode(it) }
                 val card = if (reply != null && code == null) SaveCards.fromReel(reply, sources, set) else null
