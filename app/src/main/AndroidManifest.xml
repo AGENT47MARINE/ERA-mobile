@@ -23,6 +23,8 @@
     <!-- Scan sound (reel pipeline): Android requires it for playback capture of another app's sound. The microphone is
          never recorded; MicLintTest fails the build if any microphone audio source appears in the code. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
 
     <!-- Apps a task step may hand you to (Android 11+ package visibility): UPI apps, calendar, messages, dialler, maps -->
     <queries>
@@ -116,6 +118,19 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Scan sound (reel pipeline): Android's recording prompt, then the playback-capture recorder. Not exported -->
+        <activity
+            android:name=".SoundGrantActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <service
+            android:name=".SoundCaptureService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
 
         <!-- ERA's browser (R10.4): opens one saved link, inside ERA -->
         <activity

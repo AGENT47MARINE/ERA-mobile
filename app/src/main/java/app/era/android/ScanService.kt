@@ -102,16 +102,20 @@ class ScanService : AccessibilityService() {
             x = prefs.getInt("scan_x", resources.displayMetrics.widthPixels - size - 24)
             y = prefs.getInt("scan_y", resources.displayMetrics.heightPixels / 3)
         }
-        var downX = 0f; var downY = 0f; var startX = 0; var startY = 0; var moved = false
+        var downX = 0f; var downY = 0f; var startX = 0; var startY = 0; var moved = false; var downAt = 0L
         v.setOnTouchListener { _, e ->
             when (e.action) {
-                MotionEvent.ACTION_DOWN -> { downX = e.rawX; downY = e.rawY; startX = lp.x; startY = lp.y; moved = false }
+                MotionEvent.ACTION_DOWN -> { downX = e.rawX; downY = e.rawY; startX = lp.x; startY = lp.y; moved = false; downAt = e.eventTime }
                 MotionEvent.ACTION_MOVE -> {
                     val dx = e.rawX - downX; val dy = e.rawY - downY
                     if (abs(dx) + abs(dy) > 12) moved = true
                     if (moved) { lp.x = startX + dx.toInt(); lp.y = startY + dy.toInt(); runCatching { wm.updateViewLayout(v, lp) } }
                 }
-                MotionEvent.ACTION_UP -> if (moved) prefs.edit().putInt("scan_x", lp.x).putInt("scan_y", lp.y).apply() else tap()
+                MotionEvent.ACTION_UP -> when {
+                    moved -> prefs.edit().putInt("scan_x", lp.x).putInt("scan_y", lp.y).apply()
+                    e.eventTime - downAt >= LONG_PRESS_MS && !scanning -> longPress()
+                    else -> tap()
+                }
             }
             true
         }
@@ -128,6 +132,29 @@ class ScanService : AccessibilityService() {
     // -- a scan -------------------------------------------------------------------------------------------------------
 
     private fun tap() { if (scanning) finish(null) else start() }
+
+    private var withSound = false
+
+    /** Scan with sound (reel pipeline design §5.1): Android's prompt first; the scan starts only after Allow ([startWithSound]). */
+    private fun longPress() {
+        val pkg = front?.takeIf { it in apps(this) } ?: return
+        val ok = era.consent.granted(Purpose.SCAN_SOUND) && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        if (!ok) { android.widget.Toast.makeText(this, "Turn on Scan sound in ERA", android.widget.Toast.LENGTH_SHORT).show(); return }
+        startActivity(Intent(this, SoundGrantActivity::class.java).putExtra(SoundGrantActivity.EXTRA_PKG, pkg)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
+    }
+
+    /** Called after you allow recording: the 20 s clock, the frames and the sound start now. */
+    fun startWithSound(pkg: String) {
+        main.post {
+            if (scanning) return@post
+            front = pkg
+            withSound = true
+            start()
+            // the prompt may have paused the reel: if the picture hasn't changed after 3 s, ask for play
+            main.postDelayed({ if (scanning && withSound && synchronized(frames) { candidates.map { it.first }.distinct().size <= 1 }) setBubble("▶", REC) }, PLAY_HINT_MS)
+        }
+    }
 
     private fun start() {
         val pkg = front?.takeIf { it in apps(this) } ?: return
@@ -175,11 +202,19 @@ class ScanService : AccessibilityService() {
     }
 
     private var waitingToShow = false
+    private var sound: ByteArray? = null
+    private var soundSeconds = 0.0
 
     private fun finish(why: String?) {
         if (!scanning) return
         scanning = false
         note = why
+        if (withSound) {
+            withSound = false
+            val pcm = SoundCaptureService.Recorder.stop()
+            if (pcm == null || Wav.silent(pcm)) { sound = null; soundSeconds = 0.0; if (note == null) note = NO_SOUND }
+            else { sound = Wav.encode(pcm, SoundCaptureService.RATE); soundSeconds = pcm.size.toDouble() / SoundCaptureService.RATE }
+        } else { sound = null; soundSeconds = 0.0 }
         setBubble("…", IDLE)
         waitingToShow = true
         if (synchronized(frames) { pendingOcr } == 0) show()
@@ -197,7 +232,8 @@ class ScanService : AccessibilityService() {
         val keep = synchronized(frames) {
             FramePick.pick(candidates.map { it.first }, candidates.map { it.third }).map { candidates[it].second }.also { candidates.clear() }
         }
-        ScanSession.pending = ScanSession.Pending(s, ScanText.ocrLines(got, s.lines), got.size, note, System.currentTimeMillis(), keep)
+        ScanSession.pending = ScanSession.Pending(s, ScanText.ocrLines(got, s.lines), got.size, note, System.currentTimeMillis(), keep, sound, soundSeconds)
+        sound = null; soundSeconds = 0.0
         startActivity(Intent(this, ScanSheetActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
     }
 
@@ -214,6 +250,9 @@ class ScanService : AccessibilityService() {
         private const val IDLE = "idle"
         const val QUIET_MS = 4_000L
         const val MAX_KEEP_CANDIDATES = 14
+        const val LONG_PRESS_MS = 500L
+        const val PLAY_HINT_MS = 3_000L
+        const val NO_SOUND = "No sound: this app doesn't allow its sound to be recorded"
 
         @Volatile var instance: ScanService? = null
 
