@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.ParcelFileDescriptor
 import android.os.Process
 import org.json.JSONArray
 import org.json.JSONObject
@@ -52,6 +53,28 @@ class MlService : Service() {
                     // a reading must not hold the phone for minutes: cancel past the limit (the caller falls back)
                     val limit = watchdog.schedule({ llama.cancel() }, (30 + maxTokens / 4).toLong(), TimeUnit.SECONDS)
                     try { return llama.generate(prompt, jsonSchema, maxTokens.coerceIn(16, 2048)) } finally { limit.cancel(false) }
+                } finally { main.postDelayed(unload, 120_000) }
+            }
+        }
+
+        override fun generateMedia(modelSet: String, prompt: String, jsonSchema: String, maxTokens: Int, media: Array<ParcelFileDescriptor>): String {
+            val bytes = media.map { MediaPipe.read(it) ?: return error("media_unreadable") }   // read first: frees the writers
+            if (!Llama.available) return error("no_runtime", "This build has no model runtime (arm64 phones only)")
+            val spec = ModelSet.parse(modelSet) ?: return error("bad_set", modelSet)
+            val base = file(spec.model) ?: return error("no_model", "No pinned model for ${spec.model} has been pushed over USB")
+            val proj = spec.mmproj?.let { file(it) ?: return error("no_model", "No pinned projector ${spec.mmproj}") }
+            val loras = spec.loras.mapNotNull { file(it) }          // an adapter not pinned or pushed is simply left out
+            val key = (listOf(spec.model) + listOfNotNull(spec.mmproj) + spec.loras.filter { file(it) != null }).joinToString("+")
+            synchronized(lock) {
+                main.removeCallbacks(unload)
+                try {
+                    val llama = loaded?.takeIf { it.first == key }?.second ?: run {
+                        loaded?.second?.close(); loaded = null
+                        val l = Llama.loadSet(base.path, proj?.path, loras.map { it.path }, nCtx = 8192, threads = threads()) ?: return error("load_failed", key)
+                        loaded = key to l; l
+                    }
+                    val limit = watchdog.schedule({ llama.cancel() }, (30 + maxTokens / 4 + 20L * bytes.size), TimeUnit.SECONDS)
+                    try { return llama.generateMedia(prompt, jsonSchema, maxTokens.coerceIn(16, 2048), bytes) } finally { limit.cancel(false) }
                 } finally { main.postDelayed(unload, 120_000) }
             }
         }

@@ -3,6 +3,11 @@
   The app refuses any pushed model that isn't pinned here or whose hash differs.
 
   .\scripts\pin-models.ps1 -Id text -File "$env:LOCALAPPDATA\ERA-models\Qwen3.5-2B-Q4_0.gguf"
+  Reel pipeline (all optional; ids are fixed):
+  .\scripts\pin-models.ps1 -Id text_mmproj -File "$env:LOCALAPPDATA\ERA-models\mmproj-Qwen3.5-2B-F16.gguf"
+  .\scripts\pin-models.ps1 -Id asr -File "$env:LOCALAPPDATA\ERA-models\Qwen3-ASR-0.6B-Q8_0.gguf"
+  .\scripts\pin-models.ps1 -Id asr_mmproj -File "$env:LOCALAPPDATA\ERA-models\mmproj-Qwen3-ASR-0.6B-F16.gguf"
+  .\scripts\pin-models.ps1 -Id lora_reel -File "$env:LOCALAPPDATA\ERA-models\era-reel-lora-F16.gguf"
 #>
 param([Parameter(Mandatory)] [string]$Id, [Parameter(Mandatory)] [string]$File)
 $ErrorActionPreference = 'Stop'
