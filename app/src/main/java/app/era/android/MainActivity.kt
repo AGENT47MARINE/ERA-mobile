@@ -40,7 +40,7 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        if (era.setupDone) { ContextRefresh.schedule(this); NightShift.schedule(this); PhoneFiles.schedule(this); TaskEngine.kick(era); BrainEngine.schedule(this); AutomationEngine.schedule(this); MediaHousekeeping.schedule(this); Thread { MediaHousekeeping.now(era) }.start() }
+        if (era.setupDone) { ContextRefresh.schedule(this); NightShift.schedule(this); PhoneFiles.schedule(this); TaskEngine.kick(era); BrainEngine.schedule(this); AutomationEngine.schedule(this); MediaHousekeeping.schedule(this); UsageWork.schedule(this); Screenshots.schedule(this); Thread { MediaHousekeeping.now(era) }.start() }
         intent?.getStringExtra("task")?.let { Nav.openTask = it }
         VaultIntake.cleanUp(this)                 // a document copy left by a read that was cut short
         cacheDir.listFiles()?.filter { it.name.startsWith("mlkit_docscan") }?.forEach { it.deleteRecursively() }

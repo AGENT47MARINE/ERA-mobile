@@ -6,6 +6,8 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import app.era.brain.SeenLog
+import app.era.wallet.EraSql
 import java.util.concurrent.TimeUnit
 
 /**
@@ -20,7 +22,10 @@ object MediaHousekeeping {
             PeriodicWorkRequestBuilder<Worker>(12, TimeUnit.HOURS).build())
     }
 
-    fun now(app: EraApp) = runCatching { app.media.housekeep(System.currentTimeMillis()) }.getOrDefault(0)
+    fun now(app: EraApp): Int {
+        runCatching { SeenLog.retain(EraSql(app.db), System.currentTimeMillis()) }   // watching events: 90 days
+        return runCatching { app.media.housekeep(System.currentTimeMillis()) }.getOrDefault(0)
+    }
 
     class Worker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
         override suspend fun doWork(): Result { (applicationContext as? EraApp)?.let { now(it) }; return Result.success() }
