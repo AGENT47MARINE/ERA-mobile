@@ -20,6 +20,9 @@ set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
 set(GGML_CPU_KLEIDIAI OFF CACHE BOOL "" FORCE)
 set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
 set(GGML_LLAMAFILE ON CACHE BOOL "" FORCE)
+# pictures and sound (reel pipeline design §6.3): the standalone mtmd library, no video helper (it would call ffmpeg)
+set(LLAMA_BUILD_MTMD ON CACHE BOOL "" FORCE)
+set(MTMD_VIDEO OFF CACHE BOOL "" FORCE)
 # Armv8.2 with dot product: every arm64 phone that runs Android 12+ at a usable speed has it
 set(GGML_CPU_ARM_ARCH "armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
 
@@ -27,8 +30,8 @@ set(LLAMA_SRC ${CMAKE_CURRENT_LIST_DIR}/../../../../third_party/llama.cpp)
 add_subdirectory(${LLAMA_SRC} build-llama)
 
 add_library(era_llm SHARED era_llm.cpp)
-target_include_directories(era_llm PRIVATE ${LLAMA_SRC}/include ${LLAMA_SRC}/common ${LLAMA_SRC}/ggml/include)
-target_link_libraries(era_llm PRIVATE llama llama-common android log)
+target_include_directories(era_llm PRIVATE ${LLAMA_SRC}/include ${LLAMA_SRC}/common ${LLAMA_SRC}/ggml/include ${LLAMA_SRC}/tools/mtmd)
+target_link_libraries(era_llm PRIVATE llama llama-common mtmd android log)
 # 16 KB pages (Android 15+): unaligned native code runs in compatibility mode or not at all
 target_link_options(era_llm PRIVATE "-Wl,-z,max-page-size=16384" "-Wl,--gc-sections" "-Wl,--exclude-libs,ALL")
 target_compile_options(era_llm PRIVATE -O3 -ffunction-sections -fdata-sections -fvisibility=hidden)
