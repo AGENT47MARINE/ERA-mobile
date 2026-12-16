@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Stateless model process: no database, no network code. If native code crashes or runs out of
+             memory here, the main process (and the accessibility service) keeps running. -->
+        <service
+            android:name="app.era.models.MlService"
+            android:exported="false"
+            android:process=":ml" />
+    </application>
+</manifest>

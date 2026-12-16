@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- INTERNET, for two things (PLAN.md R2.8): the fixed public feed list, fetched the same for everyone (feed module's
+         PublicFetcher, allow-listed hosts only), and pages an Action task opens in ERA's in-app browser, which you watch (R6.7). Nothing personal is sent by ERA's own code; there is no analytics or crash SDK. ML Kit's libraries would send usage
+         logs to Google through Google's data transport: its only upload backend is removed below, so those logs are dropped
+         on the phone. Plain http is refused (network_security_config). Since R10: ERA's browser opens links you saved, and
+         the page reader reads them when "Read links" is on. The one accessibility service is tap to scan (R10.1). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- automations: re-arm the alarm after a restart (WorkManager already asks for this) -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Network status only (Wi-Fi or not), so feed refreshes and page reads wait for Wi-Fi. WorkManager needs it to
+         check those conditions; without it the app crashed when such work was scheduled. Granted at install, no prompt. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Files and photos (R10.5): photos you allow, read on the phone so Ask can find them by the text in them.
+         Android 14+ lets you allow only some. Folders you pick need no permission (the system picker grants them). -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- Wallet reminders ("Remind me 30 days before") -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Apps a task step may hand you to (Android 11+ package visibility): UPI apps, calendar, messages, dialler, maps -->
+    <queries>
+        <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="upi" /></intent>
+        <intent><action android:name="android.intent.action.INSERT" /><data android:mimeType="vnd.android.cursor.dir/event" /></intent>
+        <intent><action android:name="android.intent.action.SEND" /><data android:mimeType="text/plain" /></intent>
+        <intent><action android:name="android.intent.action.SENDTO" /><data android:scheme="smsto" /></intent>
+        <intent><action android:name="android.intent.action.SENDTO" /><data android:scheme="mailto" /></intent>
+        <intent><action android:name="android.intent.action.DIAL" /><data android:scheme="tel" /></intent>
+        <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="geo" /></intent>
+        <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="whatsapp" /></intent>
+        <package android:name="com.whatsapp" />
+    </queries>
+
+    <application
+        android:name=".EraApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Share sheet → Saves. Text and links now; images and PDFs go to the Wallet with the scanner. -->
+        <activity
+            android:name=".ShareReceiverActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="@string/share_label"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- Share sheet → vault: PDFs (DigiLocker downloads) and photos of documents -->
+        <activity
+            android:name=".WalletShareActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="@string/wallet_share_label"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- ERA's in-app browser for task steps: not exported, never on screen in Recents (FLAG_SECURE in code) -->
+        <activity
+            android:name=".TaskBrowserActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Tap to scan (R10.1): bound by the system only (BIND_ACCESSIBILITY_SERVICE); you switch it on in Android's settings -->
+        <service
+            android:name=".ScanService"
+            android:exported="true"
+            android:label="@string/scan_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/scan_service" />
+        </service>
+
+        <!-- What a scan read, and Save or Discard. Not exported: only ERA's scan service opens it -->
+        <activity
+            android:name=".ScanSheetActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ERA's browser (R10.4): opens one saved link, inside ERA -->
+        <activity
+            android:name=".EraBrowserActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
+
+        <!-- Home-screen widgets: read a sealed snapshot file only, never the database. Exported so the launcher's widget
+             picker lists them (as Glance's own samples do); an update broadcast from elsewhere only redraws them. -->
+        <!-- automations: the inexact alarm and the re-arm after a restart. Not exported: only the system and ERA can send to it -->
+        <receiver android:name=".AutoAlarmReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".NextForYouReceiver" android:exported="true" android:label="@string/widget_next">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_next" />
+        </receiver>
+        <receiver android:name=".YourTasteReceiver" android:exported="true" android:label="@string/widget_taste">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_taste" />
+        </receiver>
+
+        <!-- ML Kit usage logs: no upload backend, so Google's data transport deletes them on the phone instead of sending -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+                tools:node="remove" />
+        </service>
+
+        <!-- Hands a shared tree's picture or file to the share sheet you opened (cache/shared only, read-once grants) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

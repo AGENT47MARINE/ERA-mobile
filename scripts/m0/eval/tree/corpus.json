@@ -1,0 +1,84 @@
+{
+  "_comment": "M0c tree test (PLAN.md §7). Everything here is made up and public: one aim, three threads of four saved items, one item that bridges two threads, five unrelated saves, and a library of unrelated saves that stands in for 'everything else you saved' (the measure of 'unusually close'). Same shape as ERA-MISC/ops/dgx/tree_corpus.py.",
+  "aim": "Start a small weekend home-baking business in Pune, selling millet cookies and sourdough to neighbours",
+  "note": "I can only bake on Saturdays and Sundays, and I want to start with about Rs 20,000.",
+  "threads": [
+    {
+      "name": "rules and costs",
+      "items": [
+        {"platform": "the web", "title": "FSSAI basic registration for home bakers explained", "text": "Home food businesses with a turnover under Rs 12 lakh a year need only FSSAI basic registration, not a full licence. The application is online, costs Rs 100 a year and asks for an ID proof, a photo and the address of the kitchen."},
+        {"platform": "YouTube", "title": "How I price my homemade cookies (cost sheet walkthrough)", "text": "Add up flour, butter, jaggery, packaging and gas for one batch, divide by the number of cookies, then add 40 to 60 percent for your time. Most home bakers forget packaging, which can be 15 percent of the cost."},
+        {"platform": "Instagram", "title": "Reel: 5 hidden costs nobody tells home bakers", "text": "Wasted batches while testing recipes, delivery fuel, labels and stickers, the oven's electricity, and free samples for the first customers. Budget for all five before you set a price."},
+        {"platform": "the web", "title": "Do you need GST registration for a home bakery?", "text": "GST registration is not required below Rs 40 lakh of turnover for goods sold within the state. Selling through food apps can change this, because the platform may ask for a GST number."}
+      ]
+    },
+    {
+      "name": "selling on Instagram",
+      "items": [
+        {"platform": "Instagram", "title": "Reel: how a Pune home baker got her first 100 orders", "text": "She posted one short reel every day showing the dough, the oven and the packed box, and replied to every comment within an hour. Society WhatsApp groups brought the first 30 orders."},
+        {"platform": "YouTube", "title": "Instagram for small food businesses: what to post in your first month", "text": "Week one: behind the scenes. Week two: customer reactions. Week three: a limited weekend menu with a pre-order deadline. Week four: a giveaway with a neighbouring cafe."},
+        {"platform": "Instagram", "title": "Reel: pre-order only bakeries sell out faster", "text": "Taking orders until Thursday night and baking only what was ordered cut waste to almost nothing. A clear cut-off time also makes the weekend menu feel scarce."},
+        {"platform": "the web", "title": "Writing a menu card that sells baked goods", "text": "Name each item with one ingredient that stands out, give the weight and the shelf life, and put the price last. Photos taken in daylight on a plain background work best."}
+      ]
+    },
+    {
+      "name": "recipes",
+      "items": [
+        {"platform": "YouTube", "title": "Ragi and jowar cookies with jaggery, no refined flour", "text": "Equal parts ragi and jowar flour, cold butter, powdered jaggery and a pinch of cardamom. Bake at 170 C for 14 minutes and cool fully before packing, or they turn soft."},
+        {"platform": "Instagram", "title": "Reel: my sourdough starter schedule for weekend baking", "text": "Feed the starter on Thursday night, mix the dough on Friday evening, cold proof overnight and bake on Saturday morning. A weekend-only schedule works if the starter lives in the fridge during the week."},
+        {"platform": "the web", "title": "Shelf life of millet cookies and how to pack them", "text": "Millet cookies without preservatives keep 10 to 12 days in an airtight jar. Food-grade pouches with a zip lock and a silica sachet keep them crisp for delivery."},
+        {"platform": "YouTube", "title": "Scaling a cookie recipe from 20 to 200 pieces", "text": "Weigh every ingredient instead of using cups, mix in batches the mixer can handle, and bake one test tray each time you change the batch size because the oven heats unevenly when it is full."}
+      ]
+    }
+  ],
+  "bridge": {"platform": "Instagram", "title": "Reel: pricing millet cookies for Instagram buyers", "text": "Health-conscious buyers on Instagram pay 20 to 30 percent more for millet and jaggery cookies than for regular ones, if the reel shows the ingredients clearly. Price per 250 g box, not per piece.", "threads": [1, 3]},
+  "distractors": [
+    {"platform": "YouTube", "title": "India vs Australia: highlights of the third ODI", "text": "A century in the chase and three late wickets decided the match in the last over."},
+    {"platform": "the web", "title": "Mid-range phone review: battery and camera", "text": "The phone lasts a day and a half with normal use and the main camera does well in daylight but struggles at night."},
+    {"platform": "Instagram", "title": "Reel: 3 days in Goa under Rs 15,000", "text": "Stay in North Goa, rent a scooter, and eat at beach shacks away from the main stretch to keep costs down."},
+    {"platform": "the web", "title": "What the RBI repo rate decision means for home loans", "text": "With the repo rate unchanged, floating home loan rates are unlikely to move this quarter."},
+    {"platform": "YouTube", "title": "Five thriller films to watch this weekend", "text": "A short list of recent thrillers, from a courtroom drama to a heist film, with no spoilers."}
+  ],
+  "library": [
+    {"platform": "Instagram", "title": "Reel: 10-minute morning stretch routine", "text": "Neck rolls, cat-cow, hamstring stretch and a short breathing exercise before work."},
+    {"platform": "the web", "title": "How to read a mutual fund factsheet", "text": "Look at the expense ratio, the portfolio turnover and the fund manager's tenure before past returns."},
+    {"platform": "YouTube", "title": "Learn basic Python in one hour", "text": "Variables, loops, functions and lists, with small exercises after each part."},
+    {"platform": "Instagram", "title": "Reel: best street food in Old Delhi", "text": "Parathas, chaat and jalebi from places that have been open for decades."},
+    {"platform": "the web", "title": "Monsoon car care checklist", "text": "Check the wipers, tyres and brakes, and keep the drain holes under the doors clear."},
+    {"platform": "YouTube", "title": "Beginner guitar chords for Hindi songs", "text": "Four chords cover most popular songs; practise switching between them slowly."},
+    {"platform": "the web", "title": "UPSC prelims: how to plan the last 60 days", "text": "Revise static subjects twice, take a mock test every week and read one newspaper daily."},
+    {"platform": "Instagram", "title": "Reel: balcony garden with herbs and chillies", "text": "Tulsi, mint, coriander and chillies grow well in pots that get four hours of sun."},
+    {"platform": "the web", "title": "Electric scooters compared for city commuting", "text": "Range, charging time and service network matter more than top speed for daily trips."},
+    {"platform": "YouTube", "title": "Home workout without equipment for beginners", "text": "Squats, push-ups against a wall, lunges and planks, three rounds of each."},
+    {"platform": "the web", "title": "How to file income tax returns online", "text": "Download Form 26AS, check the pre-filled data and choose the old or new tax regime."},
+    {"platform": "Instagram", "title": "Reel: minimalist wardrobe with 20 pieces", "text": "Neutral colours, two pairs of shoes and pieces that all match each other."},
+    {"platform": "the web", "title": "Getting started with photography on a phone", "text": "Use the grid, tap to focus, and shoot in the hour after sunrise for soft light."},
+    {"platform": "YouTube", "title": "History of the Maratha empire in 20 minutes", "text": "From Shivaji's coronation to the third battle of Panipat."},
+    {"platform": "Instagram", "title": "Reel: study with me, two hours of focus", "text": "Pomodoro blocks of 50 minutes with 10 minute breaks and lo-fi music."},
+    {"platform": "the web", "title": "Choosing health insurance for parents", "text": "Check the co-payment clause, the waiting period for existing illnesses and the room-rent limit."},
+    {"platform": "YouTube", "title": "Budget travel in Himachal by bus", "text": "Government buses connect most towns; book a day early in peak season."},
+    {"platform": "the web", "title": "Understanding credit card reward points", "text": "Points are often worth less than they look; compare the value per point before redeeming."},
+    {"platform": "Instagram", "title": "Reel: skincare routine for humid weather", "text": "A gel moisturiser, sunscreen every morning and a gentle cleanser at night."},
+    {"platform": "the web", "title": "How to prepare for a product manager interview", "text": "Practise product sense, metrics and estimation questions with a friend."},
+    {"platform": "YouTube", "title": "Unboxing a budget mechanical keyboard", "text": "Hot-swappable switches and a solid case for the price, but the keycaps feel cheap."},
+    {"platform": "the web", "title": "Indian Premier League auction: biggest buys", "text": "Fast bowlers and finishers drew the highest bids this season."},
+    {"platform": "Instagram", "title": "Reel: how to brew filter coffee at home", "text": "Fresh ground coffee with chicory, a steel filter and boiling milk."},
+    {"platform": "the web", "title": "What is a SIP and how does it work", "text": "A fixed amount goes into a mutual fund every month, buying more units when prices fall."},
+    {"platform": "YouTube", "title": "Learning Japanese: hiragana in a week", "text": "Five new characters a day with flashcards and short writing practice."},
+    {"platform": "the web", "title": "Renting a flat in Bengaluru: what to check", "text": "Water supply, parking, the deposit amount and how the owner handles repairs."},
+    {"platform": "Instagram", "title": "Reel: cat care basics for first-time owners", "text": "Vaccinations, a litter box away from food, and scratching posts to save the furniture."},
+    {"platform": "the web", "title": "How solar rooftop subsidies work", "text": "The subsidy is paid after installation by an approved vendor and inspection by the electricity board."},
+    {"platform": "YouTube", "title": "Marathon training plan for beginners", "text": "Sixteen weeks, building from 15 km a week, with one long run every Sunday."},
+    {"platform": "the web", "title": "Best laptops for students this year", "text": "Battery life and weight matter more than graphics for most college work."},
+    {"platform": "Instagram", "title": "Reel: decluttering a small kitchen", "text": "Keep only daily-use utensils on the counter and use vertical racks for the rest."},
+    {"platform": "the web", "title": "Gold prices: why they rose this month", "text": "A weaker dollar and festival demand pushed prices up in Indian markets."},
+    {"platform": "YouTube", "title": "Beginner's guide to chess openings", "text": "Control the centre, develop knights before bishops and castle early."},
+    {"platform": "the web", "title": "How to start a podcast on a small budget", "text": "A USB microphone, free editing software and one episode a week to start."},
+    {"platform": "Instagram", "title": "Reel: weekend trek near Lonavala", "text": "An easy three-hour trek with waterfalls in the monsoon; start early to avoid crowds."},
+    {"platform": "the web", "title": "Air purifiers: do they help in winter smog?", "text": "A HEPA filter sized for the room helps; change the filter on schedule."},
+    {"platform": "YouTube", "title": "Excel tricks for office work", "text": "Pivot tables, XLOOKUP and conditional formatting save the most time."},
+    {"platform": "the web", "title": "What to know before buying a second-hand car", "text": "Check the service history, the insurance claims and get a mechanic to inspect it."},
+    {"platform": "Instagram", "title": "Reel: Diwali rangoli designs in 10 minutes", "text": "Use a stencil, a sieve for even colour and diyas around the edge."},
+    {"platform": "the web", "title": "Introduction to stock market candlestick charts", "text": "Each candle shows the open, high, low and close for one period."}
+  ]
+}

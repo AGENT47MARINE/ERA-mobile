@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_desc">ERA M0 benchmark. Measures how much of Instagram and Chrome is readable, how fast, and at what battery cost. Logs counts and timings only, unless you switch on text samples in the app.</string>
+</resources>

@@ -1,0 +1,374 @@
+{
+ "version": 1,
+ "built": 1795615617,
+ "by": "nemotron-3.5-super-vl",
+ "public": true,
+ "playbooks": [
+  {
+   "id": "startup",
+   "aim": "a startup or product idea: what to build and how",
+   "must_answer": [
+    "What problem are we solving?",
+    "Who is the user?",
+    "What is the core product?",
+    "How do we build it?",
+    "How do we know it works?"
+   ],
+   "sections": [
+    "Problem and user",
+    "Product concept",
+    "Build plan",
+    "Validation"
+   ],
+   "connect": [
+    "One finding builds on another",
+    "Two approaches to the same problem",
+    "A result that supports a claim",
+    "A step that comes first"
+   ],
+   "weak_when": [
+    "Problem is vague",
+    "User is not clear",
+    "No way to test",
+    "Build plan is missing"
+   ],
+   "next_steps": "Turn the synthesis into a testable prototype and a short list of user interviews."
+  },
+  {
+   "id": "research",
+   "aim": "a research direction: what the papers and findings point to",
+   "must_answer": [
+    "What is the core problem?",
+    "What do the findings agree on?",
+    "What is missing or unknown?",
+    "What is the most promising path forward?"
+   ],
+   "sections": [
+    "Current state",
+    "Key gaps",
+    "Proposed direction",
+    "Expected impact"
+   ],
+   "connect": [
+    "One finding builds on another",
+    "Two approaches solve the same problem",
+    "A result supports a claim",
+    "A step must come first"
+   ],
+   "weak_when": [
+    "No clear problem is named",
+    "Findings contradict each other without explanation",
+    "The direction is too broad to test",
+    "No gap is identified"
+   ],
+   "next_steps": "Define a testable hypothesis and list the evidence needed to prove it."
+  },
+  {
+   "id": "skill",
+   "aim": "learning a skill: what to learn, in what order, with what",
+   "must_answer": [
+    "What is the goal of learning this skill?",
+    "What does the person already know?",
+    "What are the core concepts to master?",
+    "What is the best order to learn them?",
+    "What tools or resources are needed?"
+   ],
+   "sections": [
+    "Current level",
+    "Key concepts",
+    "Learning sequence",
+    "Resources and tools"
+   ],
+   "connect": [
+    "One concept builds on another",
+    "A resource teaches a specific concept",
+    "A prerequisite must come first",
+    "Two methods reach the same goal"
+   ],
+   "weak_when": [
+    "Steps are out of order",
+    "Missing key concepts",
+    "No clear resources",
+    "Goal is not defined"
+   ],
+   "next_steps": "Create a prioritized list of resources and a timeline for mastering each concept."
+  },
+  {
+   "id": "content",
+   "aim": "a content or creator plan: what to make and for whom",
+   "must_answer": [
+    "Who is the audience?",
+    "What is the core message?",
+    "What formats work best?",
+    "What is the goal of the content?",
+    "How often will it be published?"
+   ],
+   "sections": [
+    "Audience",
+    "Core Message",
+    "Content Formats",
+    "Publishing Plan"
+   ],
+   "connect": [
+    "One finding builds on another",
+    "Two approaches to the same problem",
+    "A result that supports a claim",
+    "A step that comes first"
+   ],
+   "weak_when": [
+    "Audience is too broad",
+    "Message is unclear",
+    "Findings do not link together",
+    "No clear goal"
+   ],
+   "next_steps": "Define the target audience, pick the top three content types, and set a simple publishing schedule."
+  },
+  {
+   "id": "purchase",
+   "aim": "a buying decision: which option fits and why",
+   "must_answer": [
+    "What is the goal of the purchase?",
+    "What are the available options?",
+    "What are the key requirements or must-haves?",
+    "What are the pros and cons of each option?",
+    "Which option best meets the requirements and why?"
+   ],
+   "sections": [
+    "The Goal",
+    "The Options",
+    "The Comparison",
+    "The Recommendation"
+   ],
+   "connect": [
+    "A requirement filters the options",
+    "A pro supports a requirement",
+    "A con blocks a requirement",
+    "One option builds on another",
+    "Evidence supports a claim"
+   ],
+   "weak_when": [
+    "The goal is missing",
+    "Key requirements are ignored",
+    "Options are not compared",
+    "No clear winner is chosen",
+    "The reason is not explained"
+   ],
+   "next_steps": "Present the chosen option, the evidence for it, and the trade-offs accepted."
+  },
+  {
+   "id": "career",
+   "aim": "a career move: where to go next and how to get there",
+   "must_answer": [
+    "What is the target role?",
+    "What skills are missing?",
+    "What proof of skill exists?",
+    "Who can help or hire?",
+    "What is the first step?"
+   ],
+   "sections": [
+    "Current state",
+    "Target role",
+    "Gap analysis",
+    "Action plan"
+   ],
+   "connect": [
+    "One skill builds on another",
+    "A result supports a claim",
+    "Two approaches to the same problem",
+    "A step comes first",
+    "A contact opens a door"
+   ],
+   "weak_when": [
+    "Target is vague",
+    "No proof of skill",
+    "Gaps are not listed",
+    "No first step",
+    "Contradictory goals"
+   ],
+   "next_steps": "Pick one target role, list three missing skills, and set one small task to start this week."
+  },
+  {
+   "id": "project",
+   "aim": "a side project in code or hardware: what to make and with which tools",
+   "must_answer": [
+    "What is the core problem or goal?",
+    "What tools or skills do I already have?",
+    "What is the simplest version I can build?",
+    "Which tool fits this specific task best?",
+    "How will I know it works?"
+   ],
+   "sections": [
+    "Goal",
+    "Tools",
+    "Prototype",
+    "Build",
+    "Test"
+   ],
+   "connect": [
+    "One finding builds on another",
+    "Two tools solve the same problem",
+    "A result supports a claim",
+    "A step comes first"
+   ],
+   "weak_when": [
+    "The goal is too vague",
+    "The tools do not match the goal",
+    "No clear way to test it",
+    "The scope is too large"
+   ],
+   "next_steps": "Pick one small feature, build it with the chosen tool, and verify it works."
+  },
+  {
+   "id": "creative",
+   "aim": "a creative project (writing, music, film, design): the concept and how to make it",
+   "must_answer": [
+    "What is the core idea?",
+    "Who is it for?",
+    "What is the final form?",
+    "What steps are needed to build it?",
+    "What tools or materials are required?"
+   ],
+   "sections": [
+    "The Concept",
+    "The Vision",
+    "The Build Plan",
+    "The Resources",
+    "The Timeline"
+   ],
+   "connect": [
+    "One finding builds on another",
+    "Two approaches to the same problem",
+    "A result that supports a claim",
+    "A step that comes first",
+    "A constraint that shapes the idea"
+   ],
+   "weak_when": [
+    "The idea is vague",
+    "The steps are missing",
+    "The audience is unclear",
+    "The form is not defined",
+    "The resources do not match the goal"
+   ],
+   "next_steps": "Create a simple prototype or draft to test the core concept."
+  },
+  {
+   "id": "routine",
+   "aim": "a habit or routine (fitness, food, study): what to do, when, and how to keep it up",
+   "must_answer": [
+    "What is the specific habit?",
+    "When will it happen each day?",
+    "How will it be started?",
+    "How will progress be tracked?",
+    "What will be done if a day is missed?"
+   ],
+   "sections": [
+    "Goal",
+    "Schedule",
+    "Trigger",
+    "Tracking",
+    "Recovery"
+   ],
+   "connect": [
+    "One finding builds on another",
+    "Two approaches to the same problem",
+    "A result that supports a claim",
+    "A step that comes first"
+   ],
+   "weak_when": [
+    "No clear time is set",
+    "No way to track progress",
+    "No plan for missed days",
+    "Goal is too vague"
+   ],
+   "next_steps": "Test the routine for one week and adjust the time or trigger based on what actually happened."
+  },
+  {
+   "id": "event",
+   "aim": "an event or outing to plan: what, where, when, with whom",
+   "must_answer": [
+    "What is the goal of the event?",
+    "Who is attending?",
+    "When is it happening?",
+    "Where will it take place?",
+    "What is the budget?"
+   ],
+   "sections": [
+    "Event goal",
+    "Guest list",
+    "Logistics",
+    "Schedule"
+   ],
+   "connect": [
+    "Guest count determines venue size",
+    "Budget limits venue and food choices",
+    "Date affects venue availability",
+    "Goal shapes the activity type"
+   ],
+   "weak_when": [
+    "Conflicting dates",
+    "Missing guest count",
+    "No set budget",
+    "Unclear purpose"
+   ],
+   "next_steps": "Confirm the date, book the venue, and send invitations to the guest list."
+  },
+  {
+   "id": "money",
+   "aim": "understanding a money or markets topic: what the signals say (never advice to buy or sell)",
+   "must_answer": [
+    "What is the main signal?",
+    "What does the signal suggest about the market?",
+    "What evidence supports this signal?",
+    "What are the limits or risks of this signal?"
+   ],
+   "sections": [
+    "The signal",
+    "The evidence",
+    "The market view",
+    "The caveats"
+   ],
+   "connect": [
+    "One finding builds on another",
+    "Two findings show the same trend",
+    "A result supports a claim",
+    "A step comes first"
+   ],
+   "weak_when": [
+    "No clear signal is named",
+    "Evidence is missing or old",
+    "It sounds like buy or sell advice",
+    "Risks are ignored"
+   ],
+   "next_steps": "Check the signal against new data and write down what would prove it wrong."
+  },
+  {
+   "id": "topic",
+   "aim": "understanding a topic deeply: the main ideas, how they connect, what is still open",
+   "must_answer": [
+    "What are the core ideas?",
+    "How do these ideas connect to each other?",
+    "What is still unknown or debated?",
+    "Which sources are most reliable?"
+   ],
+   "sections": [
+    "Core concepts",
+    "Key connections",
+    "Open questions",
+    "Evidence map"
+   ],
+   "connect": [
+    "One idea builds on another",
+    "Two sources explain the same problem differently",
+    "A result supports a claim",
+    "A step comes before another"
+   ],
+   "weak_when": [
+    "Ideas are listed without links",
+    "Open questions are missing",
+    "Sources contradict without explanation",
+    "Direction is too broad"
+   ],
+   "next_steps": "Identify the most important gap and find a source that fills it."
+  }
+ ]
+}

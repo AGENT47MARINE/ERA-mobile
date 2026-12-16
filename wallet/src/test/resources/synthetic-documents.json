@@ -1,0 +1,820 @@
+[
+{
+"text": "Government of India\nUnique Identification Authority of India\nAnanya Iyer\nDOB: 14/07/1975\nGender: Male\nAadhaar No: 8018 1590 8302\nMera Aadhaar, Meri Pehchaan",
+"important": true,
+"type": "aadhaar",
+"lang": "en",
+"truth": {
+"holder": "Ananya Iyer",
+"issuer": "Unique Identification Authority of India",
+"number": "8018 1590 8302"
+},
+"id": 0
+},
+{
+"text": "भारत सरकार\nभारतीय विशिष्ट पहचान प्राधिकरण\nनाम: आशा वर्मा\nआधार संख्या: 8091 3909 9606\nमेरा आधार, मेरी पहचान",
+"important": true,
+"type": "aadhaar",
+"lang": "hi",
+"truth": {
+"holder": "आशा वर्मा",
+"issuer": "भारतीय विशिष्ट पहचान प्राधिकरण",
+"number": "8091 3909 9606"
+},
+"id": 1
+},
+{
+"text": "INCOME TAX DEPARTMENT        GOVT. OF INDIA\nPermanent Account Number Card\nUEKPP2819K\nName\nVIKRAM VERMA\nFather's Name\nROHAN BANERJEE\nDate of Birth\n19 February 1981",
+"important": true,
+"type": "pan",
+"lang": "en",
+"truth": {
+"holder": "VIKRAM VERMA",
+"issuer": "Income Tax Department",
+"number": "UEKPP2819K"
+},
+"id": 2
+},
+{
+"text": "REPUBLIC OF INDIA\nPassport No. T2909379\nSurname: SHARMA\nGiven Name(s): FARHAN\nPlace of Issue: MUMBAI\nDate of Issue: 15/06/2020\nDate of Expiry: 14/06/2030",
+"important": true,
+"type": "passport",
+"lang": "en",
+"truth": {
+"holder": [
+"FARHAN SHARMA",
+"SHARMA FARHAN"
+],
+"issuer": "Republic of India",
+"number": "T2909379",
+"issue_date": "2020-06-15",
+"expiry_date": "2030-06-14"
+},
+"id": 3
+},
+{
+"text": "Union of India Driving Licence\nIssued by Government of Maharashtra\nDL No: MH20 20132319487\nName: Pooja Das\nValid Till (NT): 15-12-2032\nClass of vehicle: LMV, MCWG",
+"important": true,
+"type": "driving_licence",
+"lang": "en",
+"truth": {
+"holder": "Pooja Das",
+"issuer": "Government of Maharashtra",
+"number": "MH20 20132319487",
+"expiry_date": "2032-12-15"
+},
+"id": 4
+},
+{
+"text": "HDFC ERGO General Insurance Ltd.\nPrivate Car Package Policy - Schedule\nPolicy number: 1862 5276 0189 5559\nInsured: Rahul Mehta\nVehicle: MH 02 AB 4710, Hyundai Creta\nPeriod of insurance: 26-Oct-2026 to 2027-10-25\nTotal premium paid: Rs. 20,948",
+"important": true,
+"type": "insurance_policy",
+"lang": "en",
+"truth": {
+"holder": "Rahul Mehta",
+"issuer": "HDFC ERGO General Insurance",
+"number": "1862 5276 0189 5559",
+"issue_date": "2026-10-26",
+"expiry_date": "2027-10-25",
+"amount": "20948"
+},
+"id": 5
+},
+{
+"text": "Niva Bupa Health Insurance Limited\nFamily Health Optima - Policy Schedule\nPolicy No: P/507529/01/2026/170342\nProposer: Rahul Joshi\nPolicy Period: From 13 July 2025 To 2026-07-12\nPremium: Rs. 39,042",
+"important": true,
+"type": "health_insurance",
+"lang": "en",
+"truth": {
+"holder": "Rahul Joshi",
+"issuer": "Niva Bupa Health Insurance",
+"number": "P/507529/01/2026/170342",
+"issue_date": "2025-07-13",
+"expiry_date": "2026-07-12",
+"amount": "39042"
+},
+"id": 6
+},
+{
+"text": "LEAVE AND LICENCE AGREEMENT\nThis agreement is made at Mumbai between Divya Reddy (Licensor) and Sneha Iyer (Licensee) for Flat 880, Powai, Mumbai 400076.\nThe monthly licence fee is Rs. 61,294.00, payable by the 5th of every month.\nThe licence runs from 9 September 2026 to 8 September 2027.",
+"important": true,
+"type": "rent_agreement",
+"lang": "en",
+"truth": {
+"holder": [
+"Sneha Iyer",
+"Divya Reddy"
+],
+"issue_date": "2026-09-09",
+"expiry_date": "2027-09-08",
+"amount": "61294"
+},
+"id": 7
+},
+{
+"text": "किराया अनुबंध\nयह अनुबंध आशा वर्मा (मकान मालिक) और रवि शर्मा (किरायेदार) के बीच किया गया है।\nमासिक किराया: ₹ 26,000\nअवधि: 22 अप्रैल 2025 से 21 अप्रैल 2026 तक",
+"important": true,
+"type": "rent_agreement",
+"lang": "hi",
+"truth": {
+"holder": [
+"रवि शर्मा",
+"आशा वर्मा"
+],
+"issue_date": "2025-04-22",
+"expiry_date": "2026-04-21",
+"amount": "26000"
+},
+"id": 8
+},
+{
+"text": "Wipro Limited\nDate: 01-May-2026\nDear Asha Khan,\nWe are pleased to offer you the position of Software Engineer. Your annual cost to company (CTC) will be Rs. 21,48,761.88. Your date of joining is 18 July 2026.\nFor Wipro Limited, Human Resources",
+"important": true,
+"type": "offer_letter",
+"lang": "en",
+"truth": {
+"holder": "Asha Khan",
+"issuer": "Wipro Limited",
+"issue_date": "2026-05-01",
+"amount": "2148761.88"
+},
+"id": 9
+},
+{
+"text": "Tata Power\nELECTRICITY BILL\nConsumer Name: Lakshmi Mehta\nConsumer No: 786666176031\nBill Date: 06/08/2026\nDue Date: 21/08/2026\nUnits consumed: 90 kWh\nAmount payable: Rs. 2,601.53",
+"important": true,
+"type": "subscription",
+"lang": "en",
+"truth": {
+"holder": "Lakshmi Mehta",
+"issuer": "Tata Power",
+"number": "786666176031",
+"issue_date": "2026-08-06",
+"due_date": "2026-08-21",
+"amount": "2601.53"
+},
+"id": 10
+},
+{
+"text": "बिजली बिल\nउपभोक्ता का नाम: प्रिया नायर\nउपभोक्ता संख्या: 281590139624\nबिल तिथि: 12/10/2026\nअंतिम तिथि: 27 अक्टूबर 2026\nदेय राशि: ₹ 8,568",
+"important": true,
+"type": "subscription",
+"lang": "hi",
+"truth": {
+"holder": "प्रिया नायर",
+"number": "281590139624",
+"issue_date": "2026-10-12",
+"due_date": "2026-10-27",
+"amount": "8568"
+},
+"id": 11
+},
+{
+"text": "IRCTC Electronic Reservation Slip (ERS)\nPNR: 7777412154\nTrain: 12951 Mumbai Rajdhani\nPassenger: Arjun Sharma\nBooking Date: 06-Dec-2026\nTotal Fare: Rs. 589.36",
+"important": true,
+"type": "ticket",
+"lang": "en",
+"truth": {
+"holder": "Arjun Sharma",
+"issuer": "IRCTC",
+"number": "7777412154",
+"issue_date": "2026-12-06",
+"amount": "589.36"
+},
+"id": 12
+},
+{
+"text": "TAX INVOICE\nCroma\nInvoice No: INV-2026-14852\nInvoice Date: 18 April 2026\nItem: Samsung 55 inch LED TV\nWarranty: 1 year from date of invoice\nGrand Total: Rs. 85,984.00",
+"important": true,
+"type": "warranty_invoice",
+"lang": "en",
+"truth": {
+"issuer": "Croma",
+"number": "INV-2026-14852",
+"issue_date": "2026-04-18",
+"amount": "85984"
+},
+"id": 13
+},
+{
+"text": "Freshworks Technologies\nPayslip for the month of December 2026\nEmployee Name: Meera Gupta\nEmployee ID: E750047\nPay Date: 28-Dec-2026\nNet Pay: Rs. 99,438.35",
+"important": true,
+"type": "salary_slip",
+"lang": "en",
+"truth": {
+"holder": "Meera Gupta",
+"issuer": "Freshworks Technologies",
+"number": "E750047",
+"issue_date": "2026-12-28",
+"amount": "99438.35"
+},
+"id": 14
+},
+{
+"text": "ICICI Bank\nStatement of Account\nCustomer Name: Meera Joshi\nAccount Number: 75513137353799\nIFSC: ICIC0075116\nBranch: Powai, Mumbai",
+"important": true,
+"type": "bank_account",
+"lang": "en",
+"truth": {
+"holder": "Meera Joshi",
+"issuer": "ICICI Bank",
+"number": "75513137353799"
+},
+"id": 15
+},
+{
+"text": "Government of India\nUnique Identification Authority of India\nMeera Khan\nDOB: 1971-03-19\nGender: Male\nAadhaar No: 4651 6761 2229\nMera Aadhaar, Meri Pehchaan",
+"important": true,
+"type": "aadhaar",
+"lang": "en",
+"truth": {
+"holder": "Meera Khan",
+"issuer": "Unique Identification Authority of India",
+"number": "4651 6761 2229"
+},
+"id": 16
+},
+{
+"text": "भारत सरकार\nभारतीय विशिष्ट पहचान प्राधिकरण\nनाम: प्रिया नायर\nआधार संख्या: 9528 8200 1827\nमेरा आधार, मेरी पहचान",
+"important": true,
+"type": "aadhaar",
+"lang": "hi",
+"truth": {
+"holder": "प्रिया नायर",
+"issuer": "भारतीय विशिष्ट पहचान प्राधिकरण",
+"number": "9528 8200 1827"
+},
+"id": 17
+},
+{
+"text": "INCOME TAX DEPARTMENT        GOVT. OF INDIA\nPermanent Account Number Card\nGAJPG4839L\nName\nKARAN GUPTA\nFather's Name\nSNEHA REDDY\nDate of Birth\n02-Mar-1996",
+"important": true,
+"type": "pan",
+"lang": "en",
+"truth": {
+"holder": "KARAN GUPTA",
+"issuer": "Income Tax Department",
+"number": "GAJPG4839L"
+},
+"id": 18
+},
+{
+"text": "REPUBLIC OF INDIA\nPassport No. U9682829\nSurname: BANERJEE\nGiven Name(s): POOJA\nPlace of Issue: MUMBAI\nDate of Issue: 28/01/2021\nDate of Expiry: 27/01/2031",
+"important": true,
+"type": "passport",
+"lang": "en",
+"truth": {
+"holder": [
+"POOJA BANERJEE",
+"BANERJEE POOJA"
+],
+"issuer": "Republic of India",
+"number": "U9682829",
+"issue_date": "2021-01-28",
+"expiry_date": "2031-01-27"
+},
+"id": 19
+},
+{
+"text": "Union of India Driving Licence\nIssued by Government of Maharashtra\nDL No: MH39 20102227918\nName: Pooja Iyer\nValid Till (NT): 22-06-2027\nClass of vehicle: LMV, MCWG",
+"important": true,
+"type": "driving_licence",
+"lang": "en",
+"truth": {
+"holder": "Pooja Iyer",
+"issuer": "Government of Maharashtra",
+"number": "MH39 20102227918",
+"expiry_date": "2027-06-22"
+},
+"id": 20
+},
+{
+"text": "Bajaj Allianz General Insurance Ltd.\nPrivate Car Package Policy - Schedule\nPolicy number: 1803 3401 8780 1759\nInsured: Lakshmi Reddy\nVehicle: MH 02 AB 7838, Hyundai Creta\nPeriod of insurance: 09-Dec-2025 to 8 December 2026\nTotal premium paid: Rs. 20,822.75",
+"important": true,
+"type": "insurance_policy",
+"lang": "en",
+"truth": {
+"holder": "Lakshmi Reddy",
+"issuer": "Bajaj Allianz General Insurance",
+"number": "1803 3401 8780 1759",
+"issue_date": "2025-12-09",
+"expiry_date": "2026-12-08",
+"amount": "20822.75"
+},
+"id": 21
+},
+{
+"text": "Niva Bupa Health Insurance Limited\nFamily Health Optima - Policy Schedule\nPolicy No: P/167513/01/2026/613412\nProposer: Pooja Iyer\nPolicy Period: From 9 March 2026 To 08/03/2027\nPremium: Rs. 37,928.00",
+"important": true,
+"type": "health_insurance",
+"lang": "en",
+"truth": {
+"holder": "Pooja Iyer",
+"issuer": "Niva Bupa Health Insurance",
+"number": "P/167513/01/2026/613412",
+"issue_date": "2026-03-09",
+"expiry_date": "2027-03-08",
+"amount": "37928"
+},
+"id": 22
+},
+{
+"text": "LEAVE AND LICENCE AGREEMENT\nThis agreement is made at Mumbai between Divya Khan (Licensor) and Kunal Banerjee (Licensee) for Flat 795, Powai, Mumbai 400076.\nThe monthly licence fee is Rs. 43,280.00, payable by the 5th of every month.\nThe licence runs from 2025-03-23 to 22 March 2026.",
+"important": true,
+"type": "rent_agreement",
+"lang": "en",
+"truth": {
+"holder": [
+"Kunal Banerjee",
+"Divya Khan"
+],
+"issue_date": "2025-03-23",
+"expiry_date": "2026-03-22",
+"amount": "43280"
+},
+"id": 23
+},
+{
+"text": "किराया अनुबंध\nयह अनुबंध नेहा गुप्ता (मकान मालिक) और मीरा जोशी (किरायेदार) के बीच किया गया है।\nमासिक किराया: ₹ 13,000\nअवधि: 12 दिसंबर 2025 से 11 दिसंबर 2026 तक",
+"important": true,
+"type": "rent_agreement",
+"lang": "hi",
+"truth": {
+"holder": [
+"मीरा जोशी",
+"नेहा गुप्ता"
+],
+"issue_date": "2025-12-12",
+"expiry_date": "2026-12-11",
+"amount": "13000"
+},
+"id": 24
+},
+{
+"text": "Freshworks Technologies\nDate: 11/07/2025\nDear Ananya Reddy,\nWe are pleased to offer you the position of Product Analyst. Your annual cost to company (CTC) will be Rs. 10,73,327. Your date of joining is 03-Sep-2027.\nFor Freshworks Technologies, Human Resources",
+"important": true,
+"type": "offer_letter",
+"lang": "en",
+"truth": {
+"holder": "Ananya Reddy",
+"issuer": "Freshworks Technologies",
+"issue_date": "2025-07-11",
+"amount": "1073327"
+},
+"id": 25
+},
+{
+"text": "Adani Electricity Mumbai\nELECTRICITY BILL\nConsumer Name: Sneha Verma\nConsumer No: 426462889751\nBill Date: 26-Jan-2026\nDue Date: 10/02/2026\nUnits consumed: 414 kWh\nAmount payable: Rs. 3,803",
+"important": true,
+"type": "subscription",
+"lang": "en",
+"truth": {
+"holder": "Sneha Verma",
+"issuer": "Adani Electricity Mumbai",
+"number": "426462889751",
+"issue_date": "2026-01-26",
+"due_date": "2026-02-10",
+"amount": "3803"
+},
+"id": 26
+},
+{
+"text": "बिजली बिल\nउपभोक्ता का नाम: आशा वर्मा\nउपभोक्ता संख्या: 419314170586\nबिल तिथि: 05/10/2026\nअंतिम तिथि: 20 अक्टूबर 2026\nदेय राशि: ₹ 1,507",
+"important": true,
+"type": "subscription",
+"lang": "hi",
+"truth": {
+"holder": "आशा वर्मा",
+"number": "419314170586",
+"issue_date": "2026-10-05",
+"due_date": "2026-10-20",
+"amount": "1507"
+},
+"id": 27
+},
+{
+"text": "IRCTC Electronic Reservation Slip (ERS)\nPNR: 3124023448\nTrain: 12951 Mumbai Rajdhani\nPassenger: Lakshmi Joshi\nBooking Date: 15-May-2026\nTotal Fare: Rs. 4,496",
+"important": true,
+"type": "ticket",
+"lang": "en",
+"truth": {
+"holder": "Lakshmi Joshi",
+"issuer": "IRCTC",
+"number": "3124023448",
+"issue_date": "2026-05-15",
+"amount": "4496"
+},
+"id": 28
+},
+{
+"text": "TAX INVOICE\nReliance Digital\nInvoice No: INV-2026-00088\nInvoice Date: 2025-09-16\nItem: Samsung 55 inch LED TV\nWarranty: 1 year from date of invoice\nGrand Total: Rs. 47,201",
+"important": true,
+"type": "warranty_invoice",
+"lang": "en",
+"truth": {
+"issuer": "Reliance Digital",
+"number": "INV-2026-00088",
+"issue_date": "2025-09-16",
+"amount": "47201"
+},
+"id": 29
+},
+{
+"text": "Freshworks Technologies\nPayslip for the month of September 2026\nEmployee Name: Imran Reddy\nEmployee ID: E353265\nPay Date: 28/09/2026\nNet Pay: Rs. 1,20,683",
+"important": true,
+"type": "salary_slip",
+"lang": "en",
+"truth": {
+"holder": "Imran Reddy",
+"issuer": "Freshworks Technologies",
+"number": "E353265",
+"issue_date": "2026-09-28",
+"amount": "120683"
+},
+"id": 30
+},
+{
+"text": "State Bank of India\nStatement of Account\nCustomer Name: Priya Verma\nAccount Number: 46201684934072\nIFSC: STAT0247045\nBranch: Powai, Mumbai",
+"important": true,
+"type": "bank_account",
+"lang": "en",
+"truth": {
+"holder": "Priya Verma",
+"issuer": "State Bank of India",
+"number": "46201684934072"
+},
+"id": 31
+},
+{
+"text": "Government of India\nUnique Identification Authority of India\nAnanya Reddy\nDOB: 17 May 2000\nGender: Male\nAadhaar No: 7304 3520 5613\nMera Aadhaar, Meri Pehchaan",
+"important": true,
+"type": "aadhaar",
+"lang": "en",
+"truth": {
+"holder": "Ananya Reddy",
+"issuer": "Unique Identification Authority of India",
+"number": "7304 3520 5613"
+},
+"id": 32
+},
+{
+"text": "भारत सरकार\nभारतीय विशिष्ट पहचान प्राधिकरण\nनाम: प्रिया नायर\nआधार संख्या: 2141 2690 6042\nमेरा आधार, मेरी पहचान",
+"important": true,
+"type": "aadhaar",
+"lang": "hi",
+"truth": {
+"holder": "प्रिया नायर",
+"issuer": "भारतीय विशिष्ट पहचान प्राधिकरण",
+"number": "2141 2690 6042"
+},
+"id": 33
+},
+{
+"text": "INCOME TAX DEPARTMENT        GOVT. OF INDIA\nPermanent Account Number Card\nHCVPT2965S\nName\nRAHUL BANERJEE\nFather's Name\nPRIYA NAIR\nDate of Birth\n1979-01-27",
+"important": true,
+"type": "pan",
+"lang": "en",
+"truth": {
+"holder": "RAHUL BANERJEE",
+"issuer": "Income Tax Department",
+"number": "HCVPT2965S"
+},
+"id": 34
+},
+{
+"text": "REPUBLIC OF INDIA\nPassport No. T9909311\nSurname: IYER\nGiven Name(s): LAKSHMI\nPlace of Issue: MUMBAI\nDate of Issue: 21/03/2017\nDate of Expiry: 20/03/2027",
+"important": true,
+"type": "passport",
+"lang": "en",
+"truth": {
+"holder": [
+"LAKSHMI IYER",
+"IYER LAKSHMI"
+],
+"issuer": "Republic of India",
+"number": "T9909311",
+"issue_date": "2017-03-21",
+"expiry_date": "2027-03-20"
+},
+"id": 35
+},
+{
+"text": "Union of India Driving Licence\nIssued by Government of Maharashtra\nDL No: MH25 20178008374\nName: Farhan Sharma\nValid Till (NT): 26-08-2027\nClass of vehicle: LMV, MCWG",
+"important": true,
+"type": "driving_licence",
+"lang": "en",
+"truth": {
+"holder": "Farhan Sharma",
+"issuer": "Government of Maharashtra",
+"number": "MH25 20178008374",
+"expiry_date": "2027-08-26"
+},
+"id": 36
+},
+{
+"text": "HDFC ERGO General Insurance Ltd.\nPrivate Car Package Policy - Schedule\nPolicy number: 8174 1433 3776 1740\nInsured: Neha Joshi\nVehicle: MH 02 AB 4992, Hyundai Creta\nPeriod of insurance: 20/02/2025 to 2026-02-19\nTotal premium paid: Rs. 10,830.00",
+"important": true,
+"type": "insurance_policy",
+"lang": "en",
+"truth": {
+"holder": "Neha Joshi",
+"issuer": "HDFC ERGO General Insurance",
+"number": "8174 1433 3776 1740",
+"issue_date": "2025-02-20",
+"expiry_date": "2026-02-19",
+"amount": "10830"
+},
+"id": 37
+},
+{
+"text": "Niva Bupa Health Insurance Limited\nFamily Health Optima - Policy Schedule\nPolicy No: P/137484/01/2026/777183\nProposer: Ravi Khan\nPolicy Period: From 16/02/2026 To 2027-02-15\nPremium: Rs. 9,573.00",
+"important": true,
+"type": "health_insurance",
+"lang": "en",
+"truth": {
+"holder": "Ravi Khan",
+"issuer": "Niva Bupa Health Insurance",
+"number": "P/137484/01/2026/777183",
+"issue_date": "2026-02-16",
+"expiry_date": "2027-02-15",
+"amount": "9573"
+},
+"id": 38
+},
+{
+"text": "LEAVE AND LICENCE AGREEMENT\nThis agreement is made at Mumbai between Sneha Patel (Licensor) and Meera Gupta (Licensee) for Flat 837, Powai, Mumbai 400076.\nThe monthly licence fee is Rs. 24,289.00, payable by the 5th of every month.\nThe licence runs from 3 October 2025 to 02-Oct-2026.",
+"important": true,
+"type": "rent_agreement",
+"lang": "en",
+"truth": {
+"holder": [
+"Meera Gupta",
+"Sneha Patel"
+],
+"issue_date": "2025-10-03",
+"expiry_date": "2026-10-02",
+"amount": "24289"
+},
+"id": 39
+},
+{
+"text": "किराया अनुबंध\nयह अनुबंध आशा वर्मा (मकान मालिक) और कुणाल मेहता (किरायेदार) के बीच किया गया है।\nमासिक किराया: ₹ 43,000\nअवधि: 16 अप्रैल 2026 से 15 अप्रैल 2027 तक",
+"important": true,
+"type": "rent_agreement",
+"lang": "hi",
+"truth": {
+"holder": [
+"कुणाल मेहता",
+"आशा वर्मा"
+],
+"issue_date": "2026-04-16",
+"expiry_date": "2027-04-15",
+"amount": "43000"
+},
+"id": 40
+},
+{
+"text": "Zomato Limited\nDate: 2026-11-15\nDear Divya Verma,\nWe are pleased to offer you the position of Software Engineer. Your annual cost to company (CTC) will be Rs. 11,90,168.00. Your date of joining is 24-May-2027.\nFor Zomato Limited, Human Resources",
+"important": true,
+"type": "offer_letter",
+"lang": "en",
+"truth": {
+"holder": "Divya Verma",
+"issuer": "Zomato Limited",
+"issue_date": "2026-11-15",
+"amount": "1190168"
+},
+"id": 41
+},
+{
+"text": "Tata Power\nELECTRICITY BILL\nConsumer Name: Arjun Das\nConsumer No: 556130445166\nBill Date: 14/06/2026\nDue Date: 29/06/2026\nUnits consumed: 517 kWh\nAmount payable: Rs. 5,308.00",
+"important": true,
+"type": "subscription",
+"lang": "en",
+"truth": {
+"holder": "Arjun Das",
+"issuer": "Tata Power",
+"number": "556130445166",
+"issue_date": "2026-06-14",
+"due_date": "2026-06-29",
+"amount": "5308"
+},
+"id": 42
+},
+{
+"text": "बिजली बिल\nउपभोक्ता का नाम: कुणाल मेहता\nउपभोक्ता संख्या: 423468535606\nबिल तिथि: 03/12/2026\nअंतिम तिथि: 18 दिसंबर 2026\nदेय राशि: ₹ 1,610",
+"important": true,
+"type": "subscription",
+"lang": "hi",
+"truth": {
+"holder": "कुणाल मेहता",
+"number": "423468535606",
+"issue_date": "2026-12-03",
+"due_date": "2026-12-18",
+"amount": "1610"
+},
+"id": 43
+},
+{
+"text": "IRCTC Electronic Reservation Slip (ERS)\nPNR: 9247082276\nTrain: 12951 Mumbai Rajdhani\nPassenger: Karan Khan\nBooking Date: 2026-05-10\nTotal Fare: Rs. 2,495.00",
+"important": true,
+"type": "ticket",
+"lang": "en",
+"truth": {
+"holder": "Karan Khan",
+"issuer": "IRCTC",
+"number": "9247082276",
+"issue_date": "2026-05-10",
+"amount": "2495"
+},
+"id": 44
+},
+{
+"text": "TAX INVOICE\nVijay Sales\nInvoice No: INV-2026-78612\nInvoice Date: 7 February 2025\nItem: LG 260 L refrigerator\nWarranty: 1 year from date of invoice\nGrand Total: Rs. 80,615.73",
+"important": true,
+"type": "warranty_invoice",
+"lang": "en",
+"truth": {
+"issuer": "Vijay Sales",
+"number": "INV-2026-78612",
+"issue_date": "2025-02-07",
+"amount": "80615.73"
+},
+"id": 45
+},
+{
+"text": "Freshworks Technologies\nPayslip for the month of July 2026\nEmployee Name: Pooja Das\nEmployee ID: E312581\nPay Date: 28-Jul-2026\nNet Pay: Rs. 76,594",
+"important": true,
+"type": "salary_slip",
+"lang": "en",
+"truth": {
+"holder": "Pooja Das",
+"issuer": "Freshworks Technologies",
+"number": "E312581",
+"issue_date": "2026-07-28",
+"amount": "76594"
+},
+"id": 46
+},
+{
+"text": "ICICI Bank\nStatement of Account\nCustomer Name: Vikram Das\nAccount Number: 93066683645074\nIFSC: ICIC0952883\nBranch: Powai, Mumbai",
+"important": true,
+"type": "bank_account",
+"lang": "en",
+"truth": {
+"holder": "Vikram Das",
+"issuer": "ICICI Bank",
+"number": "93066683645074"
+},
+"id": 47
+},
+{
+"text": "Government of India\nUnique Identification Authority of India\nNeha Nair\nDOB: 2001-01-03\nGender: Female\nAadhaar No: 5667 6402 0674\nMera Aadhaar, Meri Pehchaan",
+"important": true,
+"type": "aadhaar",
+"lang": "en",
+"truth": {
+"holder": "Neha Nair",
+"issuer": "Unique Identification Authority of India",
+"number": "5667 6402 0674"
+},
+"id": 48
+},
+{
+"text": "भारत सरकार\nभारतीय विशिष्ट पहचान प्राधिकरण\nनाम: अर्जुन पटेल\nआधार संख्या: 5132 2817 1803\nमेरा आधार, मेरी पहचान",
+"important": true,
+"type": "aadhaar",
+"lang": "hi",
+"truth": {
+"holder": "अर्जुन पटेल",
+"issuer": "भारतीय विशिष्ट पहचान प्राधिकरण",
+"number": "5132 2817 1803"
+},
+"id": 49
+},
+{
+"text": "INCOME TAX DEPARTMENT        GOVT. OF INDIA\nPermanent Account Number Card\nHVBPX4248X\nName\nASHA IYER\nFather's Name\nKARAN JOSHI\nDate of Birth\n03-Feb-1977",
+"important": true,
+"type": "pan",
+"lang": "en",
+"truth": {
+"holder": "ASHA IYER",
+"issuer": "Income Tax Department",
+"number": "HVBPX4248X"
+},
+"id": 50
+},
+{
+"text": "REPUBLIC OF INDIA\nPassport No. M7439009\nSurname: MEHTA\nGiven Name(s): LAKSHMI\nPlace of Issue: MUMBAI\nDate of Issue: 09/08/2019\nDate of Expiry: 08/08/2029",
+"important": true,
+"type": "passport",
+"lang": "en",
+"truth": {
+"holder": [
+"LAKSHMI MEHTA",
+"MEHTA LAKSHMI"
+],
+"issuer": "Republic of India",
+"number": "M7439009",
+"issue_date": "2019-08-09",
+"expiry_date": "2029-08-08"
+},
+"id": 51
+},
+{
+"text": "Notes from Tuesday\n- call the plumber about the bathroom tap\n- buy milk, eggs and bread\n- ask Ananya Banerjee about the trip to Goa\n- renew gym membership maybe?",
+"important": false,
+"type": null,
+"lang": "en",
+"truth": {},
+"id": 52
+},
+{
+"text": "How to choose a health insurance policy\nA good policy covers hospitalisation, day-care procedures and pre-existing illness after a waiting period. Compare the sum insured, the premium and the claim settlement ratio before you buy. This article is for general information only.",
+"important": false,
+"type": null,
+"lang": "en",
+"truth": {},
+"id": 53
+},
+{
+"text": "PROPOSAL FORM - MOTOR INSURANCE\nName of proposer: ______________\nPolicy number: ______________\nPeriod of insurance: From ________ To ________\nSignature: ______________",
+"important": false,
+"type": null,
+"lang": "en",
+"truth": {},
+"id": 54
+},
+{
+"text": "SPECIMEN - FOR ILLUSTRATION ONLY\nSample Rent Agreement Template\nThis agreement is made between [LANDLORD NAME] and [TENANT NAME] for the premises at [ADDRESS]. The monthly rent is Rs. [AMOUNT].",
+"important": false,
+"type": null,
+"lang": "en",
+"truth": {},
+"id": 55
+},
+{
+"text": "Dal tadka\nIngredients: 1 cup toor dal, 2 tomatoes, 1 onion, cumin, garlic, ghee.\nPressure cook the dal for 3 whistles. Temper cumin and garlic in ghee and pour over the dal.",
+"important": false,
+"type": null,
+"lang": "en",
+"truth": {},
+"id": 56
+},
+{
+"text": "Notes from Tuesday\n- call the plumber about the bathroom tap\n- buy milk, eggs and bread\n- ask Vikram Khan about the trip to Goa\n- renew gym membership maybe?",
+"important": false,
+"type": null,
+"lang": "en",
+"truth": {},
+"id": 57
+},
+{
+"text": "How to choose a health insurance policy\nA good policy covers hospitalisation, day-care procedures and pre-existing illness after a waiting period. Compare the sum insured, the premium and the claim settlement ratio before you buy. This article is for general information only.",
+"important": false,
+"type": null,
+"lang": "en",
+"truth": {},
+"id": 58
+},
+{
+"text": "PROPOSAL FORM - MOTOR INSURANCE\nName of proposer: ______________\nPolicy number: ______________\nPeriod of insurance: From ________ To ________\nSignature: ______________",
+"important": false,
+"type": null,
+"lang": "en",
+"truth": {},
+"id": 59
+},
+{
+"text": "SPECIMEN - FOR ILLUSTRATION ONLY\nSample Rent Agreement Template\nThis agreement is made between [LANDLORD NAME] and [TENANT NAME] for the premises at [ADDRESS]. The monthly rent is Rs. [AMOUNT].",
+"important": false,
+"type": null,
+"lang": "en",
+"truth": {},
+"id": 60
+},
+{
+"text": "Dal tadka\nIngredients: 1 cup toor dal, 2 tomatoes, 1 onion, cumin, garlic, ghee.\nPressure cook the dal for 3 whistles. Temper cumin and garlic in ghee and pour over the dal.",
+"important": false,
+"type": null,
+"lang": "en",
+"truth": {},
+"id": 61
+},
+{
+"text": "Notes from Tuesday\n- call the plumber about the bathroom tap\n- buy milk, eggs and bread\n- ask Lakshmi Gupta about the trip to Goa\n- renew gym membership maybe?",
+"important": false,
+"type": null,
+"lang": "en",
+"truth": {},
+"id": 62
+},
+{
+"text": "How to choose a health insurance policy\nA good policy covers hospitalisation, day-care procedures and pre-existing illness after a waiting period. Compare the sum insured, the premium and the claim settlement ratio before you buy. This article is for general information only.",
+"important": false,
+"type": null,
+"lang": "en",
+"truth": {},
+"id": 63
+}
+]

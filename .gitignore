@@ -1,0 +1,19 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.kotlin/
+# Signing stays outside the repo (%USERPROFILE%\.era\); never commit these
+signing.properties
+*.jks
+*.keystore
+# Model files arrive over USB, never in the repo
+*.gguf
+*.litertlm
+m0-results/
+docs/overview/node_modules/
+# Native build cache (files over GitHub's 100 MB limit)
+.cxx/
+# Claude's progress notes for the reel pipeline build
+.superpowers/

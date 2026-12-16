@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">ERA</string>
+    <string name="share_label">Save to ERA</string>
+    <string name="wallet_share_label">Add to ERA Wallet</string>
+    <string name="widget_next">Next for you</string>
+    <string name="widget_taste">Your taste</string>
+    <string name="widget_next_about">One card from For You, from your phone only</string>
+    <string name="widget_taste_about">Your top tastes and this week\'s trend</string>
+    <string name="scan_label">ERA scan</string>
+    <string name="scan_description">Shows a small ERA bubble while Instagram, YouTube or Chrome is open (you choose the apps in ERA). When you tap it, ERA reads that screen\'s text and takes screenshots every 1.5 seconds for up to 20 seconds, reads them on the phone and drops the pictures at once. Nothing is read or captured unless you tap. Password fields are never read.</string>
+</resources>

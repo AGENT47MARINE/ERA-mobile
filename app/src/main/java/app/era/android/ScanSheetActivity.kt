@@ -1,0 +1,106 @@
+package app.era.android
+
+import android.content.ClipboardManager
+import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import app.era.consent.Purpose
+import kotlin.concurrent.thread
+
+/**
+ * The scan you just made (R10.1–R10.3): what ERA read, and Save or Discard. Nothing is kept until you tap Save.
+ * The clipboard is read once, when this sheet has focus, and only an Instagram, YouTube or web link is taken from it.
+ */
+class ScanSheetActivity : ComponentActivity() {
+    private var scan: ScanSession.Pending? = null
+    private var link by mutableStateOf("")
+    private var clipChecked = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val p = ScanSession.pending
+        if (p == null || !era.consent.granted(Purpose.SCAN)) { finish(); return }
+        scan = p
+        link = p.screen.url.orEmpty()
+        val result = ScanText.compose(p.screen, p.ocr, null, p.frames)
+        var title by mutableStateOf(result.title)
+        setContent {
+            EraTheme(this) {
+                val c = Era.colors
+                Box(Modifier.fillMaxSize().background(Color(0x88000000)), contentAlignment = Alignment.BottomCenter) {
+                    Column(Modifier.fillMaxWidth().background(c.bg).eraBackdrop(c).navigationBarsPadding()) {
+                        Box(Modifier.fillMaxWidth().height(3.dp).background(Era.sunset))
+                        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text("SCANNED", style = MaterialTheme.typography.headlineSmall)
+                            SectionLabel("in ${ScanText.appName(p.screen.app)}")
+                            p.note?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                            Text("${p.screen.lines.size} lines on screen, ${p.ocr.size} more read from ${p.frames} frame${if (p.frames == 1) "" else "s"}. " +
+                                "The pictures are already gone.", style = MaterialTheme.typography.bodySmall)
+                            OutlinedTextField(title, { title = it.take(120) }, label = { Text("Title") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                            OutlinedTextField(link, { link = it.trim() }, label = { Text("Link (copy it in the app first, or paste)") }, singleLine = true,
+                                modifier = Modifier.fillMaxWidth())
+                            Column(Modifier.heightIn(max = 180.dp).verticalScroll(rememberScrollState())) {
+                                Text((p.screen.lines + p.ocr).take(40).joinToString("\n").ifBlank { "No text was found on this screen." },
+                                    style = MaterialTheme.typography.bodySmall)
+                            }
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                                TextButton(onClick = { ScanSession.pending = null; finish() }) { Text("Discard") }
+                                GoButton("Save") { save(title) }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus || clipChecked || link.isNotBlank()) return
+        clipChecked = true
+        val clip = runCatching { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.getItemAt(0)?.coerceToText(this)?.toString() }.getOrNull()
+        clip?.let { ScanText.linkIn(it, scan?.screen?.app == "chrome") }?.let { link = it }   // anything else on the clipboard is ignored
+    }
+
+    private fun save(title: String) {
+        val p = scan ?: return finish()
+        val url = link.takeIf { it.isNotBlank() }?.let { ScanText.linkIn(it, true) }
+        val r = ScanText.compose(p.screen, p.ocr, url, p.frames)
+        val app = era
+        thread(name = "era-scan") {
+            val msg = runCatching {
+                SaveIntake.scan(app.db, p.screen.app, title.ifBlank { r.title }, r.text, url)
+                ContextRefresh.soon(app); SaveCardWriter.afterSave(app)
+                if (url != null && app.consent.granted(Purpose.READ_LINKS)) PageReader.soon(app)
+                "Saved to ERA."
+            }.getOrElse { "ERA couldn't save this (${it.javaClass.simpleName})." }
+            ScanSession.pending = null
+            runOnUiThread { Toast.makeText(this, msg, Toast.LENGTH_SHORT).show(); finish() }
+        }
+    }
+}

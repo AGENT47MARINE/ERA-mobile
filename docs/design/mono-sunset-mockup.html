@@ -1,0 +1,133 @@
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Outline&family=Audiowide&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="sp" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="currentColor"/></symbol>
+ <symbol id="st" viewBox="0 0 24 24"><path d="M12 1l3.1 7.2 7.9.7-6 5.2 1.8 7.7L12 17.8 5.2 21.8 7 14.1 1 8.9l7.9-.7z" fill="currentColor"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></symbol>
+ <symbol id="i-ask" viewBox="0 0 24 24"><rect x="4" y="4" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(45 10.5 10.5) scale(.9) translate(1 1)"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2.2"/></symbol>
+ <symbol id="i-wal" viewBox="0 0 24 24"><path d="M3 6h18v13H3z M3 10h18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-tree" viewBox="0 0 24 24"><rect x="9.5" y="2.5" width="5" height="5" fill="currentColor"/><rect x="2.5" y="16.5" width="5" height="5" fill="currentColor"/><rect x="16.5" y="16.5" width="5" height="5" fill="currentColor"/><path d="M12 7v5M12 12L5 17M12 12l7 5" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-task" viewBox="0 0 24 24"><path d="M3 3h18v18H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+ <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 12h10" stroke="currentColor" stroke-width="2.2"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21v-3l3-3h10l3 3v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<style>
+:root{--g:linear-gradient(90deg,#ffb38a,#ff7a9c,#c58bff)}
+.wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.col{width:290px}
+.col h3{margin:10px 0 2px;font-size:14px}
+.col p{margin:0;font-size:12px;opacity:.75}
+.toggle{display:inline-flex;border:2px solid #fff;margin:6px 0 4px;cursor:pointer;font-family:'Audiowide';font-size:12px;user-select:none}
+.toggle span{padding:7px 14px}
+.toggle .l{background:#fff;color:#111}
+.toggle.d .l{background:transparent;color:#fff}
+.toggle.d .k{background:#fff;color:#111}
+
+/* phone */
+.ph{--bg:#ffffff;--fg:#0e0e0e;--mut:#6b6b6b;--card:#ffffff;--line:#0e0e0e;--soft:#f3f3f3;--grid:rgba(14,14,14,.9);
+    width:290px;height:600px;position:relative;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'Inter';
+    box-shadow:0 12px 30px rgba(0,0,0,.35);border:6px solid #1b1b1b;border-radius:30px}
+.ph.dark{--bg:#0b0b0d;--fg:#f4f4f4;--mut:#8d8d96;--card:#121215;--line:#3a3a42;--soft:#18181c;--grid:rgba(255,255,255,.9)}
+/* subtle cyber background: sunset wash + perspective grid + scan lines, ~12% */
+.bgfx{position:absolute;inset:0;pointer-events:none;opacity:.13}
+.bgfx::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,#ffb38a 0%,#ff7a9c 45%,#c58bff 80%,#6ee7ff 100%)}
+.bgfx::after{content:'';position:absolute;left:-40%;right:-40%;bottom:0;height:55%;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;transform:perspective(220px) rotateX(58deg);transform-origin:bottom;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 95%)}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(128,128,128,.06) 3px 4px)}
+.scr{position:relative;z-index:2;padding:20px 16px 0}
+.sbar{display:flex;justify-content:space-between;font-size:10px;font-weight:600;margin-bottom:14px;opacity:.8}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.hi{font-family:'Bungee';font-size:28px;line-height:.95}
+.hi span{font-family:'Bungee Outline'}
+.me{width:30px;height:30px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;background:var(--card)}
+.me svg{width:16px;height:16px}
+.sub{font-size:11.5px;color:var(--mut);margin:8px 0 12px;display:flex;align-items:center;gap:6px}
+.sub svg{width:10px;height:10px;color:#ff7a9c}
+.ask{display:flex;align-items:center;gap:8px;padding:11px 12px;background:var(--soft);border:2px solid var(--line);font-size:12.5px;color:var(--mut);transform:skewX(-6deg)}
+.ask svg{width:15px;height:15px;color:var(--fg)}
+.ask b{margin-left:auto;font-family:'Audiowide';font-weight:400;font-size:9px;color:var(--fg);border:1.5px solid var(--line);padding:2px 5px}
+.lbl{font-family:'Audiowide';font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin:16px 0 0;display:flex;align-items:center;gap:8px}
+.lbl::after{content:'';flex:1;height:2px;background:var(--line)}
+.bx{position:relative;margin-top:10px;padding:11px 12px 11px 16px;background:var(--card);border:2px solid var(--line)}
+.bx::before{content:'';position:absolute;left:-2px;top:-2px;bottom:-2px;width:6px;background:var(--fg)}
+.bx.hot::before{background:linear-gradient(180deg,#ffb38a,#ff7a9c,#c58bff)}
+.bx.hot{box-shadow:4px 4px 0 0 #ff7a9c}
+.tag{display:inline-block;font-family:'Audiowide';font-size:8px;text-transform:uppercase;letter-spacing:.08em;padding:2px 6px;background:var(--fg);color:var(--bg);margin-bottom:6px}
+.t{font-weight:700;font-size:13.5px;line-height:1.25}
+.m{font-size:10.5px;color:var(--mut);margin-top:3px}
+.row{display:flex;gap:6px;margin-top:9px}
+.btn{font-family:'Audiowide';font-size:9px;text-transform:uppercase;padding:6px 11px;border:2px solid var(--line);transform:skewX(-10deg)}
+.btn.go{background:var(--g);border-color:var(--fg);color:#0e0e0e}
+.btn.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.corner{position:absolute;right:6px;top:6px;width:9px;height:9px;border-top:2px solid var(--fg);border-right:2px solid var(--fg)}
+/* scan chip: square, not round */
+.chip{position:absolute;z-index:4;right:14px;bottom:72px;width:46px;height:46px;background:var(--fg);color:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Bungee';font-size:9px;gap:2px;box-shadow:4px 4px 0 0 #ff7a9c;clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%)}
+.chip svg{width:16px;height:16px}
+/* racing-style nav */
+.nav{position:absolute;z-index:3;left:0;right:0;bottom:0;height:62px;background:#0e0e0e;color:#fff;display:flex;justify-content:space-around;align-items:center;
+  font-family:'Audiowide';font-size:7.5px;text-transform:uppercase;letter-spacing:.06em}
+.ph.dark .nav{background:#000;border-top:1px solid #26262c}
+.nav::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--g)}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.55;position:relative}
+.nav span.on{opacity:1;color:#ff7a9c}
+.nav span.on::after{content:'';position:absolute;bottom:-8px;width:16px;height:3px;background:var(--g)}
+.nav svg{width:19px;height:19px}
+/* ask answer screen */
+.q{font-family:'Audiowide';font-size:12px;text-transform:uppercase;line-height:1.3;margin-top:4px}
+.ans{margin-top:12px;padding:12px;border:2px solid var(--line);background:var(--card);font-size:12px;line-height:1.45;position:relative}
+.ans::before{content:'';position:absolute;inset:-2px auto -2px -2px;width:6px;background:var(--g)}
+.ans .conf{display:inline-block;margin-top:8px;font-family:'Audiowide';font-size:8px;text-transform:uppercase;padding:2px 6px;border:1.5px solid var(--line)}
+.src{display:flex;gap:8px;align-items:center;margin-top:8px;padding:8px 10px;border:2px solid var(--line);background:var(--card);font-size:11px}
+.src i{font-style:normal;font-family:'Audiowide';font-size:8px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;background:var(--fg);color:var(--bg)}
+.src .x{margin-left:auto;white-space:nowrap;font-family:'Audiowide';font-size:8px;color:var(--mut)}
+.deco{position:absolute;z-index:1;pointer-events:none}
+</style>
+
+<h2>Mono sunset · final direction</h2>
+<p class="subtitle">Mono sunset colours and lettering, the racing-style bottom bar, sharp square boxes (nothing round), and a faint cyber grid and sunset wash behind everything at about 13%.</p>
+<div class="toggle" id="tg" onclick="this.classList.toggle('d');document.querySelectorAll('.ph').forEach(p=>p.classList.toggle('dark'))"><span class="l">LIGHT</span><span class="k">DARK</span></div>
+
+<div class="wrap">
+ <div class="col">
+  <div class="ph">
+   <div class="bgfx"></div><div class="scan"></div>
+   <svg class="deco" style="right:52px;top:58px;width:14px;height:14px;color:#ff7a9c"><use href="#sp"/></svg>
+   <svg class="deco" style="left:14px;bottom:84px;width:10px;height:10px;opacity:.5"><use href="#st"/></svg>
+   <div class="scr">
+    <div class="sbar"><span>9:41</span><span>ERA · on this phone</span></div>
+    <div class="top"><div class="hi">HEY<br><span>THERE</span></div><div class="me"><svg><use href="#i-user"/></svg></div></div>
+    <div class="sub"><svg><use href="#sp"/></svg>3 things worth a look today</div>
+    <div class="ask"><svg><use href="#i-ask"/></svg>ask ERA anything…<b>हि / EN</b></div>
+    <div class="lbl">For you</div>
+    <div class="bx hot"><span class="corner"></span><span class="tag">saved · instagram</span><div class="t">Palolem beach shacks under ₹300</div><div class="m">4 Goa reels this week · trip idea</div>
+     <div class="row"><span class="btn go">Plan a trip</span><span class="btn">Open</span></div></div>
+    <div class="bx"><span class="corner"></span><span class="tag">wallet</span><div class="t">Passport renews in 42 days</div>
+     <div class="row"><span class="btn solid">Remind me</span><span class="btn">Later</span></div></div>
+   </div>
+   <div class="chip"><svg><use href="#i-scan"/></svg>ERA</div>
+   <div class="nav"><span class="on"><svg><use href="#i-home"/></svg>For you</span><span><svg><use href="#i-ask"/></svg>Ask</span><span><svg><use href="#i-wal"/></svg>Wallet</span><span><svg><use href="#i-tree"/></svg>Trees</span><span><svg><use href="#i-task"/></svg>Tasks</span></div>
+  </div>
+  <h3>For You</h3><p>The most important card gets the sunset edge and a pink offset shadow. Everything else stays black and white.</p>
+ </div>
+
+ <div class="col">
+  <div class="ph">
+   <div class="bgfx"></div><div class="scan"></div>
+   <div class="scr">
+    <div class="sbar"><span>9:41</span><span>ERA · on this phone</span></div>
+    <div class="lbl" style="margin-top:0">Ask</div>
+    <div class="q">where was that cheap beach place I saved?</div>
+    <div class="ans">This looks like it: <b>“Palolem beach shacks under ₹300”</b>, which you saved from Instagram on Tuesday (@goa.foodtrail).
+     <div><span class="conf">sure · 2 sources</span></div></div>
+    <div class="src"><i>1</i>Palolem beach shacks under ₹300<span class="x">TUE</span></div>
+    <div class="src"><i>2</i>Agonda beach stays calm in Nov<span class="x">2 WK</span></div>
+    <div class="row" style="margin-top:12px"><span class="btn go">Open in ERA</span><span class="btn">Open in Instagram</span></div>
+    <div class="ask" style="margin-top:16px"><svg><use href="#i-ask"/></svg>ask a follow-up…</div>
+   </div>
+   <div class="nav"><span><svg><use href="#i-home"/></svg>For you</span><span class="on"><svg><use href="#i-ask"/></svg>Ask</span><span><svg><use href="#i-wal"/></svg>Wallet</span><span><svg><use href="#i-tree"/></svg>Trees</span><span><svg><use href="#i-task"/></svg>Tasks</span></div>
+  </div>
+  <h3>Ask</h3><p>The answer box carries the sunset edge, with numbered sources below it. Buttons are slanted, like the racing style.</p>
+ </div>
+</div>

@@ -1,0 +1,6 @@
+# query<TAB>expected_item_id<TAB>lang (en | hi | hinglish)
+goa wala cafe reel	i01	hinglish
+jalebi ki recipe	i02	hinglish
+जलेबी बनाने का तरीका	i02	hi
+stock market plan for tomorrow	i03	en
+phone camera comparison	i04	en

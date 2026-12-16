@@ -1,0 +1,18 @@
+{
+    "_comment":  "Pinned model files the app accepts over USB (SYSTEM-DESIGN.md section 7.4). Filled in after M0 picks the models: scripts\\pin-models.ps1 adds name, size and SHA-256. A file not listed here, or with a different hash, is refused.",
+    "version":  1,
+    "models":  [
+                   {
+                       "id":  "embed-mrl256",
+                       "file":  "era-mrl256-v1.emb",
+                       "bytes":  28506336,
+                       "sha256":  "33cd0424f2feac02e55c3500d08dfcc7b2bca50b27e6e9aab362b193fe29194f"
+                   },
+                   {
+                       "id":  "text",
+                       "file":  "Qwen3.5-2B-Q4_0.gguf",
+                       "bytes":  1214873856,
+                       "sha256":  "cd70221bebaee0503e0f6717e174250cd7825aa88438b3aabec9ad55731d9bb1"
+                   }
+               ]
+}

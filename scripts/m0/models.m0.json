@@ -1,0 +1,126 @@
+{
+  "_comment": "M0 candidates (PLAN.md §7, R5.1-R5.7). Repos and sizes checked on Hugging Face 2026-12-07. LEAN M0: tier 1 is tested first, one model at a time (download -> test on phone -> delete from phone and laptop). Tier 2 is only tested if every tier-1 model of that kind fails its PLAN.md §7 target (phone-bench.ps1 -Tier 2). phone_mb = space needed on the phone during that model's test. M0c (10 Dec 2026): 'wallet' = vault filler test, 'tree' = tree reading test; an id may appear in several lists with the same file.",
+  "llama_cpp_tag": "v1.1.1",
+  "text": [
+    {
+      "id": "lfm2.5-1.2b",
+      "tier": 1,
+      "default": true,
+      "repo": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+      "file": "LFM2.5-1.2B-Instruct-Q4_0.gguf",
+      "mb": 696
+    },
+    {
+      "id": "lfm3-1.7b",
+      "tier": 1,
+      "repo": "LiquidAI/LFM3-1.7B-GGUF",
+      "file": "LFM3-1.7B-QAD-Q4_0.gguf",
+      "mb": 1050
+    },
+    {
+      "id": "gemma-4-e2b",
+      "tier": 2,
+      "repo": "ggml-org/gemma-4-E2B-it-GGUF",
+      "file": "gemma-4-E2B-it-Q4_0.gguf",
+      "mb": 2841
+    }
+  ],
+  "vision": [
+    {
+      "id": "minicpm-v-4.7-1b",
+      "tier": 1,
+      "default": true,
+      "repo": "openbmb/MiniCPM-V-4.7-1B-gguf",
+      "file": "MiniCPM-V-4_7-1B-Q4_0.gguf",
+      "mb": 644,
+      "mmproj": "mmproj-model-f16-4x.gguf",
+      "mmproj_mb": 901,
+      "_note": "Newer than the plan's 4.6 (Oct 2026), Apache-2.0"
+    },
+    {
+      "id": "qwen3.5-0.8b",
+      "tier": 1,
+      "repo": "ggml-org/Qwen3.5-0.8B-GGUF",
+      "file": "Qwen3.5-0.8B-Q4_0.gguf",
+      "mb": 563,
+      "mmproj": "mmproj-Qwen3.5-0.8B-Q8_0.gguf",
+      "mmproj_mb": 116
+    },
+    {
+      "id": "minicpm-v-4.6",
+      "tier": 2,
+      "repo": "openbmb/MiniCPM-V-4.6-gguf",
+      "file": "MiniCPM-V-4_6-Q4_0.gguf",
+      "mb": 501,
+      "mmproj": "mmproj-model-f16.gguf",
+      "mmproj_mb": 1109
+    },
+    {
+      "id": "lfm2.5-vl-1.6b",
+      "tier": 2,
+      "repo": "LiquidAI/LFM2.5-VL-1.6B-GGUF",
+      "file": "LFM2.5-VL-1.6B-Q4_0.gguf",
+      "mb": 696,
+      "mmproj": "mmproj-LFM2.5-VL-1.6b-Q8_0.gguf",
+      "mmproj_mb": 583
+    }
+  ],
+  "embedding": [
+    {
+      "id": "embeddinggemma-300m",
+      "tier": 1,
+      "repo": "ggml-org/embeddinggemma-300M-GGUF",
+      "file": "embeddinggemma-300M-Q8_0.gguf",
+      "mb": 334
+    },
+    {
+      "id": "embeddinggemma-2",
+      "tier": 2,
+      "repo": "ggml-org/embeddinggemma-2-GGUF",
+      "file": "embeddinggemma-2-Q8_0.gguf",
+      "mb": 310,
+      "mmproj": "mmproj-embeddinggemma-2-Q8_0.gguf",
+      "mmproj_mb": 555,
+      "_note": "Plan default (R5.5) for image vectors; image embedding is M0b, so text-only here"
+    }
+  ],
+  "wallet": [
+    {
+      "id": "qwen3.5-4b",
+      "tier": 1,
+      "default": true,
+      "repo": "unsloth/Qwen3.5-4B-GGUF",
+      "file": "Qwen3.5-4B-Q4_0.gguf",
+      "mb": 2464,
+      "_note": "Vault filler (PLAN.md R6.5): the desktop's conductor. Reads the desktop's 64 synthetic documents. Needs ~3 GB free on the phone."
+    },
+    {
+      "id": "lfm2.5-1.2b",
+      "tier": 2,
+      "repo": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+      "file": "LFM2.5-1.2B-Instruct-Q4_0.gguf",
+      "mb": 696,
+      "_note": "Comparison only: run with -Tier 2 or -Only lfm2.5-1.2b if the 4B model fails"
+    }
+  ],
+  "tree": [
+    {
+      "id": "lfm2.5-1.2b",
+      "tier": 1,
+      "default": true,
+      "repo": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+      "file": "LFM2.5-1.2B-Instruct-Q4_0.gguf",
+      "mb": 696,
+      "_note": "Writes the tree reading. Replace with the text model that won -Stage text"
+    },
+    {
+      "id": "qwen3.5-4b",
+      "tier": 2,
+      "repo": "unsloth/Qwen3.5-4B-GGUF",
+      "file": "Qwen3.5-4B-Q4_0.gguf",
+      "mb": 2464,
+      "_note": "Overnight reading with the larger model (the desktop's CONDUCTOR)"
+    }
+  ],
+  "tree_embedding": "embeddinggemma-300m"
+}

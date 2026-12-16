@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the share folder in the cache: files made for the share sheet (a tree's picture or .actiontree file). -->
+<paths>
+    <cache-path name="shared" path="shared/" />
+</paths>
