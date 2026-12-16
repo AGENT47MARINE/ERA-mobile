@@ -11,7 +11,7 @@ import java.time.ZoneId
  */
 data class Seen(val source: String, val app: String, val kind: String, val weight: Double, val ts: Long, val key: String? = null,
                 val title: String? = null, val text: String? = null, val url: String? = null, val topics: List<String> = emptyList(),
-                val handles: List<String> = emptyList(), val dwellMs: Long? = null)
+                val handles: List<String> = emptyList(), val dwellMs: Long? = null, val imported: Long? = null)
 
 /** Stores [Seen] records. [allowed] (source → consent granted and not paused) is checked on every write. */
 class SeenWriter(private val sql: Sql, private val zone: ZoneId, private val allowed: (String) -> Boolean) {
@@ -36,8 +36,9 @@ class SeenWriter(private val sql: Sql, private val zone: ZoneId, private val all
         }
         if (itemId == null && sql.one("SELECT 1 AS x FROM events WHERE item_id IS NULL AND source = ? AND app = ? AND kind = ? AND ts = ?",
                 s.source, s.app, s.kind, s.ts) != null) return false
+        // an import's surface records when it was imported: its activity is kept 90 days from then (SeenLog.retain)
         sql.exec("""INSERT INTO events(ts, app, surface, kind, item_id, dwell_ms, weight, topics, handles, lang, source, slot)
-            VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?, NULL, ?, ?)""", s.ts, s.app, s.kind, itemId, s.dwellMs, s.weight,
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)""", s.ts, s.app, s.imported?.let { "imported:$it" }, s.kind, itemId, s.dwellMs, s.weight,
             s.topics.takeIf { it.isNotEmpty() }?.joinToString(", "), s.handles.takeIf { it.isNotEmpty() }?.let { JSONArray(it).toString() },
             s.source, Slots.of(s.ts, zone))
         return true
@@ -100,7 +101,11 @@ object SeenLog {
 
     /** Watching events are kept [KEEP_DAYS] days (PLAN §9); items left with nothing go too. */
     fun retain(sql: Sql, now: Long) = sql.tx {
-        sql.exec("DELETE FROM events WHERE source IN ($SOURCES) AND ts < ?", now - KEEP_DAYS * 86_400_000L)
+        val cut = now - KEEP_DAYS * 86_400_000L
+        // imported saves and likes stay until you delete them; imported activity 90 days from the import (Notice: Data imports)
+        sql.exec("DELETE FROM events WHERE source IN ($SOURCES) AND source <> 'import' AND ts < ?", cut)
+        sql.exec("""DELETE FROM events WHERE source = 'import' AND kind NOT IN ('saved', 'liked')
+            AND CAST(substr(coalesce(surface, 'imported:0'), 10) AS INTEGER) < ?""", cut)
         sql.exec("""DELETE FROM items WHERE (item_key LIKE 'media:%' OR item_key LIKE 'shot:%' OR item_key LIKE 'import:%')
             AND id NOT IN (SELECT item_id FROM events WHERE item_id IS NOT NULL) AND id NOT IN (SELECT item_id FROM saves WHERE item_id IS NOT NULL)""")
     }

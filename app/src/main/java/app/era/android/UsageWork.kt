@@ -19,7 +19,6 @@ import java.util.concurrent.TimeUnit
 object UsageWork {
     private const val NAME = "usage-sessions"
     private const val CURSOR = "usage.cursor"
-    private const val FIRST_LOOKBACK_MS = 7 * 86_400_000L
 
     fun schedule(c: Context) = WorkManager.getInstance(c).enqueueUniquePeriodicWork(NAME, ExistingPeriodicWorkPolicy.KEEP,
         PeriodicWorkRequestBuilder<Worker>(6, TimeUnit.HOURS).build())
@@ -28,9 +27,10 @@ object UsageWork {
         .unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), c.packageName) == AppOpsManager.MODE_ALLOWED
 
     fun run(app: EraApp, now: Long = System.currentTimeMillis()): Int {
-        if (!Watch.allowed(app, "usage", now) || !hasAccess(app)) return 0
+        // paused, withdrawn or no access: that time is never read later
+        if (!Watch.allowed(app, "usage", now) || !hasAccess(app)) { skipTo(app, now); return 0 }
         val sql = EraSql(app.db)
-        val from = (sql.one("SELECT metrics FROM model_state WHERE name = ?", CURSOR)?.get("metrics") as String?)?.toLongOrNull() ?: (now - FIRST_LOOKBACK_MS)
+        val from = (sql.one("SELECT metrics FROM model_state WHERE name = ?", CURSOR)?.get("metrics") as String?)?.toLongOrNull() ?: return run { skipTo(app, now); 0 }
         val evs = ArrayList<UsageSessions.Ev>()
         val q = app.getSystemService(UsageStatsManager::class.java).queryEvents(from, now)
         val e = UsageEvents.Event()
@@ -41,9 +41,12 @@ object UsageWork {
         }
         val r = UsageSessions.fold(evs, now, ZoneId.systemDefault())
         val n = Watch.writer(app).writeAll(r.sessions.map { Seen("usage", it.pkg, "session", 0.0, it.start, dwellMs = it.end - it.start) })
-        sql.exec("INSERT OR REPLACE INTO model_state(name, version, metrics) VALUES (?, 1, ?)", CURSOR, (r.openSince ?: now).toString())
+        skipTo(app, r.openSince ?: now)
         return n
     }
+
+    private fun skipTo(app: EraApp, t: Long) =
+        EraSql(app.db).exec("INSERT OR REPLACE INTO model_state(name, version, metrics) VALUES (?, 1, ?)", CURSOR, t.toString())
 
     class Worker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
         override suspend fun doWork(): Result {

@@ -44,7 +44,7 @@ class EraListener : NotificationListenerService() {
         val live = list.map { it.sessionToken }.toSet()
         callbacks.keys.filter { it !in live }.forEach { t -> callbacks.remove(t)?.let { (c, cb) -> c.unregisterCallback(cb); tracker.stopped(c.packageName, now()) } }
         for (c in list) {
-            if (c.sessionToken in callbacks || c.packageName == packageName) continue
+            if (c.sessionToken in callbacks || c.packageName == packageName || c.packageName in NotificationTopics.MESSAGING) continue
             val pkg = c.packageName
             val cb = object : MediaController.Callback() {
                 override fun onMetadataChanged(md: MediaMetadata?) = meta(pkg, md)
@@ -78,7 +78,9 @@ class EraListener : NotificationListenerService() {
         val x = n.extras
         val messaging = x.getString(Notification.EXTRA_TEMPLATE).orEmpty().contains("Messaging") || x.containsKey(Notification.EXTRA_MESSAGES)
         val text = (x.getCharSequence(Notification.EXTRA_BIG_TEXT) ?: x.getCharSequence(Notification.EXTRA_TEXT))?.toString()
-        val seen = NotificationTopics.read(sbn.packageName, n.category, messaging, x.getCharSequence(Notification.EXTRA_TITLE)?.toString(), text, sbn.postTime)
+        val channel = n.channelId.orEmpty().lowercase()
+        val seen = NotificationTopics.read(sbn.packageName, n.category, messaging, x.getCharSequence(Notification.EXTRA_TITLE)?.toString(), text, sbn.postTime,
+            conversation = n.shortcutId != null || listOf("direct", "message", "chat", "dm").any { it in channel })
             ?: return
         io.execute { runCatching { Watch.writer(app).write(seen) } }
     }

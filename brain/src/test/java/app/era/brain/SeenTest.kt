@@ -95,4 +95,24 @@ class SeenTest {
         SeenLog.retain(sql, now)
         assertEquals(1, count(sql, "events"))
     }
+
+    // Final review #2: imported activity is kept 90 days from when it was imported, imported saves and likes until deleted
+    @Test fun importsKeptFromImportDate() {
+        val sql = JdbcSql.fresh(); val w = SeenWriter(sql, zone) { true }
+        val old = now - 3 * 365 * day
+        w.write(Seen("import", "com.android.chrome", "visited", 0.15, old, key = "import:https://e.com/a", imported = now))
+        w.write(Seen("import", "com.instagram.android", "saved", 0.7, old, key = "import:https://instagram.com/p/x/", imported = now - 200 * day))
+        w.write(Seen("import", "com.android.chrome", "visited", 0.15, old, key = "import:https://e.com/b", imported = now - 91 * day))
+        SeenLog.retain(sql, now)
+        assertEquals(listOf("import:https://e.com/a", "import:https://instagram.com/p/x/"),
+            sql.rows("SELECT i.item_key FROM events e JOIN items i ON i.id = e.item_id ORDER BY e.id").map { it["item_key"] })
+    }
+
+    // Final review #8: app sessions don't crowd other signals out of the brain's window
+    @Test fun usageSessionsStayOutOfSignals() {
+        val sql = JdbcSql.fresh(); val w = SeenWriter(sql, zone) { true }
+        w.write(song(now - 10 * day))
+        w.writeAll((1..5100).map { Seen("usage", "app$it", "session", 0.0, now - it * 1000L, dwellMs = 60_000) })
+        assertTrue(SignalReader(sql, zone).all(now, saves = false).any { it.app == "spotify" })
+    }
 }

@@ -51,4 +51,10 @@ class ErasureReelTest {
             assertTrue(p.name, count(c, "SELECT count(*) FROM reel_reads") == 0 && count(c, "SELECT count(*) FROM media_queue") == 0)
         }
     }
+
+    // Final review #3: withdrawing a source forgets where it had read up to, so turning it on again starts from then
+    @Test fun withdrawalForgetsCursors() {
+        assertTrue(Erasure.statements(Purpose.APP_USAGE).any { "usage.cursor" in it })
+        assertTrue(Erasure.statements(Purpose.SCREENSHOTS).any { "shots.%" in it })
+    }
 }

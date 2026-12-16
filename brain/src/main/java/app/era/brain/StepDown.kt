@@ -14,9 +14,14 @@ object StepDown {
 
     fun over(l: Load) = l.cpuSeconds > CPU_LIMIT || l.wakes > WAKE_LIMIT
 
-    /** [days]: oldest first, the last two are checked. [on]: sources that are on (consented, not paused). */
-    fun decide(days: List<Load>, on: List<String>): String? {
+    /**
+     * [days]: oldest first, the last two are checked. [on]: sources that are on (consented, not paused). At most one
+     * step per [today] ([lastDay] = the day of the last step), and never a rung already [stepped] down: if you turned
+     * it back on, that stands.
+     */
+    fun decide(days: List<Load>, on: List<String>, stepped: Set<String> = emptySet(), lastDay: Long? = null, today: Long? = null): String? {
+        if (today != null && lastDay == today) return null
         if (days.size < 2 || !days.takeLast(2).all { over(it) }) return null
-        return LADDER.firstOrNull { it in on }
+        return LADDER.firstOrNull { it in on && it !in stepped }
     }
 }

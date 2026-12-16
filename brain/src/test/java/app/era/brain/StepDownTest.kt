@@ -16,4 +16,8 @@ class StepDownTest {
     @Test fun skipsRungsAlreadyOff() = assertEquals("media", StepDown.decide(listOf(hot, hot), listOf("media", "usage")))
     @Test fun nothingLeftReturnsNull() = assertNull(StepDown.decide(listOf(hot, hot), emptyList()))
     @Test fun importIsNotARung() = assertNull(StepDown.decide(listOf(hot, hot), listOf("import")))
+
+    // Final review #1: at most one step per day, and a rung the user turned back on is left alone
+    @Test fun oncePerDay() = assertNull(StepDown.decide(listOf(hot, hot), all, stepped = setOf("ocr"), lastDay = 20L, today = 20L))
+    @Test fun nextDaySkipsAlreadySteppedRung() = assertEquals("notification", StepDown.decide(listOf(hot, hot), all, stepped = setOf("ocr"), lastDay = 19L, today = 20L))
 }

@@ -53,21 +53,29 @@ object Screenshots {
             .setConstraints(Constraints.Builder().setRequiresCharging(true).setRequiresBatteryNotLow(true).build()).build())
 
     suspend fun run(app: EraApp): Int {
-        if (!Watch.allowed(app, "ocr")) return 0
+        // paused or withdrawn: screenshots taken meanwhile are never read later
+        if (!Watch.allowed(app, "ocr")) { skipTo(app, System.currentTimeMillis()); return 0 }
         val tree = folder(app) ?: return 0
         val sql = EraSql(app.db)
         val cursor = (sql.one("SELECT metrics FROM model_state WHERE name = ?", CURSOR)?.get("metrics") as String?)?.toLongOrNull() ?: 0L
-        val todo = PhoneFiles.listFolder(app, tree).filter { it.modified > cursor && isShot(it.name, it.mime) }.sortedBy { it.modified }.take(PER_RUN)
+        val todo = todo(PhoneFiles.listFolder(app, tree), cursor, { sql.one("SELECT 1 AS x FROM items WHERE item_key = ?", "shot:$it") != null }, PER_RUN)
         var n = 0
         for (f in todo) {
             if (!Watch.allowed(app, "ocr")) break
             val text = runCatching { DocText.ocr(InputImage.fromFilePath(app, Uri.parse(f.uri))) }.getOrNull()?.let { clean(it) }
             if (text != null && Watch.writer(app).write(Seen("ocr", "screenshot", "screenshot", Weights.SAVE_OR_LIKE, f.modified,
                     key = "shot:${f.uri}", title = text.lineSequence().first().take(120), text = text))) n++
-            sql.exec("INSERT OR REPLACE INTO model_state(name, version, metrics) VALUES (?, 1, ?)", CURSOR, f.modified.toString())
+            skipTo(app, f.modified)
         }
         return n
     }
+
+    /** New pictures from [cursor] on, including ones sharing its time, minus those already read ([done] by uri). */
+    fun todo(found: List<app.era.brain.PhoneIndex.Found>, cursor: Long, done: (String) -> Boolean, max: Int) =
+        found.filter { it.modified >= cursor && isShot(it.name, it.mime) && !done(it.uri) }.sortedBy { it.modified }.take(max)
+
+    private fun skipTo(app: EraApp, t: Long) =
+        EraSql(app.db).exec("INSERT OR REPLACE INTO model_state(name, version, metrics) VALUES (?, 1, ?)", CURSOR, t.toString())
 
     class Worker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
         override suspend fun doWork(): Result {

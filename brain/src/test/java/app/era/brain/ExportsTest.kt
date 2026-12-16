@@ -46,4 +46,11 @@ class ExportsTest {
         val many = (1..60).joinToString(",") { """{"title":"t","url":"https://e.com/$it","time_usec":${1_734_000_000_000_000L + it * 1000}}""" }
         assertEquals(50, Exports.read(files("BrowserHistory.json" to """{"Browser History":[$many]}"""), max = 50).size)
     }
+
+    // Final review #6: one file in memory at a time, small enough to parse on a phone
+    @Test fun fileCapFitsAPhone() = assertTrue(Exports.MAX_FILE_BYTES <= 16L shl 20)
+
+    // Final review #4d: mail and chat pages are never imported from Chrome history
+    @Test fun mailAndChatPagesSkipped() = assertTrue(Exports.read(files("BrowserHistory.json" to
+        """{"Browser History":[{"title":"Inbox (3) - Re: rent","url":"https://mail.google.com/mail/u/0/#inbox","time_usec":1734000000000000},{"title":"WhatsApp","url":"https://web.whatsapp.com/","time_usec":1734000000000001}]}""")).isEmpty())
 }

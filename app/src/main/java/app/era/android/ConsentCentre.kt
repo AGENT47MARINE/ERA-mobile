@@ -110,6 +110,7 @@ fun beforeErase(app: EraApp, q: Purpose) {
     if (q == Purpose.TASKS) TaskEngine.cancelAll(app)
     if (q == Purpose.FEED || q == Purpose.SAVES) BrainEngine.withdrawn(app, q)
     if (q == Purpose.AUTOMATIONS) AutomationEngine.cancelAll(app)
+    if (q == Purpose.SCREENSHOTS) Screenshots.clearFolder(app)
     if (q == Purpose.SCAN) { ScanSession.pending = null; ScanService.instance?.disableSelf() }
     if (q == Purpose.FILES) PhoneFiles.folders(app).forEach { f ->
         runCatching { app.contentResolver.releasePersistableUriPermission(android.net.Uri.parse(f), android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) } }

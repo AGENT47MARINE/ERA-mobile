@@ -10,6 +10,12 @@ import org.json.JSONObject
  */
 object Exports {
     const val MAX = 50_000
+    /** One file is parsed at a time and must fit a phone's memory with its JSON tree (final review #6). */
+    const val MAX_FILE_BYTES = 16L shl 20
+    /** Web mail and chat pages: their titles can carry message subjects, so they are never imported. */
+    private val PRIVATE_HOSTS = listOf("mail.google.com", "web.whatsapp.com", "outlook.live.com", "outlook.office.com", "outlook.office365.com",
+        "mail.yahoo.com", "messenger.com", "web.telegram.org", "discord.com/channels", "teams.microsoft.com", "app.slack.com",
+        "instagram.com/direct", "facebook.com/messages", "web.skype.com", "mail.proton.me")
     private const val IG = "com.instagram.android"
     private const val CHROME = "com.android.chrome"
     private val IG_URL = Regex("""^https?://(www\.)?instagram\.com/\S+""")
@@ -44,6 +50,8 @@ object Exports {
         return (0 until a.length()).mapNotNull { a.optJSONObject(it) }.mapNotNull { e ->
             val url = e.optString("url").trim()
             if (!url.startsWith("http://") && !url.startsWith("https://")) return@mapNotNull null
+            val bare = url.substringAfter("://").removePrefix("www.").lowercase()
+            if (PRIVATE_HOSTS.any { bare.startsWith(it) }) return@mapNotNull null
             val ts = e.optLong("time_usec", 0L) / 1000
             if (ts <= 0) return@mapNotNull null
             Seen("import", CHROME, "visited", Weights.STAYED_SHORT, ts, key = "import:$url", title = e.optString("title").trim().take(300).ifBlank { null }, url = url)

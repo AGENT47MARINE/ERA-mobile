@@ -104,7 +104,7 @@ class SignalReader(private val sql: Sql, private val zone: ZoneId) {
         }
         sql.rows("""SELECT e.ts, e.kind, e.weight, e.app, e.slot, e.item_id, e.handles, e.topics, i.title, i.card_text, i.is_ad,
             (SELECT s.id FROM saves s WHERE s.item_id = e.item_id LIMIT 1) AS save_id
-            FROM events e LEFT JOIN items i ON i.id = e.item_id WHERE e.ts >= ? ORDER BY e.ts DESC LIMIT 5000""", since).forEach { r ->
+            FROM events e LEFT JOIN items i ON i.id = e.item_id WHERE e.ts >= ? AND e.source <> 'usage' ORDER BY e.ts DESC LIMIT 5000""", since).forEach { r ->
             val ts = (r["ts"] as Number).toLong()
             val text = listOfNotNull(r["title"] as String?, (r["card_text"] as String?)?.take(600), r["topics"] as String?).joinToString(". ")
             if (text.isBlank()) return@forEach
