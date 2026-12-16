@@ -64,4 +64,8 @@ class ScanTextTest {
         assertNull(PageReader.parse("\"{\\\"title\\\":\\\"Log in\\\",\\\"text\\\":\\\"\\\"}\""))
         assertNull(PageReader.parse("null"))
     }
+
+    @Test fun mediaLineFramesAndSound() = org.junit.Assert.assertEquals("4 frames and 18 s of sound will be read tonight, then deleted", ScanText.mediaLine(4, 18))
+    @Test fun mediaLineFramesOnly() = org.junit.Assert.assertEquals("3 frames will be read tonight, then deleted", ScanText.mediaLine(3, 0))
+    @Test fun mediaLineNothing() = org.junit.Assert.assertNull(ScanText.mediaLine(0, 0))
 }

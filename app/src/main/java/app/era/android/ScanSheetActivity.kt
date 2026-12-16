@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
@@ -30,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import app.era.consent.Purpose
+import app.era.wallet.MediaQueue
 import kotlin.concurrent.thread
 
 /**
@@ -40,6 +42,8 @@ class ScanSheetActivity : ComponentActivity() {
     private var scan: ScanSession.Pending? = null
     private var link by mutableStateOf("")
     private var clipChecked = false
+    private var dropMedia by mutableStateOf(false)
+    private var saved = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,8 +63,15 @@ class ScanSheetActivity : ComponentActivity() {
                             Text("SCANNED", style = MaterialTheme.typography.headlineSmall)
                             SectionLabel("in ${ScanText.appName(p.screen.app)}")
                             p.note?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                            val soundSec = if (p.sound != null) p.soundSeconds.toInt() else 0
+                            val media = ScanText.mediaLine(p.keep.size, soundSec)
                             Text("${p.screen.lines.size} lines on screen, ${p.ocr.size} more read from ${p.frames} frame${if (p.frames == 1) "" else "s"}. " +
-                                "The pictures are already gone.", style = MaterialTheme.typography.bodySmall)
+                                (if (media == null) "The pictures are already gone." else "The other pictures are already gone."), style = MaterialTheme.typography.bodySmall)
+                            if (media != null) Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(if (dropMedia) "Nothing will be kept for tonight" else media, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                                Text("Drop", style = MaterialTheme.typography.labelMedium)
+                                Switch(checked = dropMedia, onCheckedChange = { dropMedia = it })
+                            }
                             OutlinedTextField(title, { title = it.take(120) }, label = { Text("Title") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                             OutlinedTextField(link, { link = it.trim() }, label = { Text("Link (copy it in the app first, or paste)") }, singleLine = true,
                                 modifier = Modifier.fillMaxWidth())
@@ -92,9 +103,15 @@ class ScanSheetActivity : ComponentActivity() {
         val url = link.takeIf { it.isNotBlank() }?.let { ScanText.linkIn(it, true) }
         val r = ScanText.compose(p.screen, p.ocr, url, p.frames)
         val app = era
+        if (saved) return
+        saved = true
+        val keep = if (dropMedia) emptyList() else p.keep
+        val sound = if (dropMedia || !app.consent.granted(Purpose.SCAN_SOUND)) null else p.sound
         thread(name = "era-scan") {
             val msg = runCatching {
-                SaveIntake.scan(app.db, p.screen.app, title.ifBlank { r.title }, r.text, url)
+                val saveId = SaveIntake.scan(app.db, p.screen.app, title.ifBlank { r.title }, r.text, url)
+                keep.forEach { app.media.put(saveId, MediaQueue.FRAME, it) }
+                sound?.let { app.media.put(saveId, MediaQueue.SOUND, it, p.soundSeconds) }
                 ContextRefresh.soon(app); SaveCardWriter.afterSave(app)
                 if (url != null && app.consent.granted(Purpose.READ_LINKS)) PageReader.soon(app)
                 "Saved to ERA."

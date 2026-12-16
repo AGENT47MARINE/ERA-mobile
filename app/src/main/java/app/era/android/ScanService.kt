@@ -45,6 +45,9 @@ class ScanService : AccessibilityService() {
     private var scanPkg: String? = null
     private var screen: ScanText.Screen? = null
     private val frames = ArrayList<String>()
+    // frames that may be kept for the night: (hash, JPEG, did the OCR text change), in memory only, at most MAX_KEEP_CANDIDATES
+    private val candidates = ArrayList<Triple<Long, ByteArray, Boolean>>()
+    private var lastOcr = ""
     private var pendingOcr = 0
     private var started = 0L
     private var note: String? = null
@@ -129,6 +132,7 @@ class ScanService : AccessibilityService() {
     private fun start() {
         val pkg = front?.takeIf { it in apps(this) } ?: return
         scanning = true; scanPkg = pkg; frames.clear(); pendingOcr = 0; note = null
+        synchronized(frames) { candidates.clear(); lastOcr = "" }
         started = System.currentTimeMillis()
         screen = runCatching { rootInActiveWindow?.let { ScanText.read(pkg, copy(it, 0)) } }.getOrNull() ?: ScanText.Screen(ScanText.appOf(pkg), emptyList(), null)
         setBubble("●", REC)
@@ -160,8 +164,12 @@ class ScanService : AccessibilityService() {
         synchronized(frames) { pendingOcr++ }
         scope.launch {
             val text = runCatching { DocText.ocr(InputImage.fromBitmap(bmp, 0)) }.getOrDefault("")
-            bmp.recycle()                                         // the picture is gone; only its text stays
-            synchronized(frames) { pendingOcr--; if (text.isNotBlank()) frames += text }
+            val small = runCatching { FramePick.shrink(bmp) }.getOrNull()   // a small copy may be kept for the night (sealed on Save)
+            bmp.recycle()                                         // the full picture is gone
+            synchronized(frames) {
+                pendingOcr--; if (text.isNotBlank()) frames += text
+                if (small != null && candidates.size < MAX_KEEP_CANDIDATES) { candidates += Triple(small.first, small.second, text != lastOcr); lastOcr = text }
+            }
             main.post { if (!scanning && waitingToShow) show() }
         }
     }
@@ -186,7 +194,10 @@ class ScanService : AccessibilityService() {
         setBubble("ERA", IDLE)
         val s = screen ?: return
         val got = synchronized(frames) { frames.toList() }
-        ScanSession.pending = ScanSession.Pending(s, ScanText.ocrLines(got, s.lines), got.size, note, System.currentTimeMillis())
+        val keep = synchronized(frames) {
+            FramePick.pick(candidates.map { it.first }, candidates.map { it.third }).map { candidates[it].second }.also { candidates.clear() }
+        }
+        ScanSession.pending = ScanSession.Pending(s, ScanText.ocrLines(got, s.lines), got.size, note, System.currentTimeMillis(), keep)
         startActivity(Intent(this, ScanSheetActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
     }
 
@@ -202,6 +213,7 @@ class ScanService : AccessibilityService() {
         private const val REC = "rec"
         private const val IDLE = "idle"
         const val QUIET_MS = 4_000L
+        const val MAX_KEEP_CANDIDATES = 14
 
         @Volatile var instance: ScanService? = null
 
@@ -222,7 +234,9 @@ class ScanService : AccessibilityService() {
 
 /** The scan waiting on ERA's sheet (memory only; gone when ERA's process ends). */
 object ScanSession {
-    data class Pending(val screen: ScanText.Screen, val ocr: List<String>, val frames: Int, val note: String?, val at: Long)
+    /** [keep]: JPEG frames to seal on Save; [sound]: WAV of the reel's sound (a long-press scan). Memory only, never logged. */
+    class Pending(val screen: ScanText.Screen, val ocr: List<String>, val frames: Int, val note: String?, val at: Long,
+                  val keep: List<ByteArray> = emptyList(), val sound: ByteArray? = null, val soundSeconds: Double = 0.0)
     @Volatile var pending: Pending? = null
 }
 

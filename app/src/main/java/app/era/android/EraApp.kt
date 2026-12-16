@@ -25,6 +25,8 @@ class EraApp : Application() {
     val keys: Keys by lazy { Keys(this) }
     val consent: Consent by lazy { Consent(db) }
     val ml: MlClient by lazy { MlClient(this) }
+    /** Sealed frames and sound of tapped reels, read in the night shift (reel pipeline design §5). */
+    val media: app.era.wallet.MediaQueue by lazy { app.era.wallet.MediaQueue(EraSql(db), java.io.File(noBackupFilesDir, "media"), keys::mediaWrapKey) }
     val backupKeys: BackupKeys by lazy { BackupKeys(EraSql(db)) }
     val vault: Vault by lazy { Vault(EraSql(db), keys::vaultPublicKey, keys::vaultIndex, backupSeal = backupKeys::seal) }
     /** The backup private key, only while a restore is re-sealing the vault; never stored. */

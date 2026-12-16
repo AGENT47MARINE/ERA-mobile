@@ -82,6 +82,13 @@ object ScanText {
     data class Result(val title: String, val text: String)
 
     /** The save's title and text: the screen's own words first, then what OCR read, capped. */
+    /** The check sheet's line about kept media (reel pipeline design §5.1); null when nothing is kept. */
+    fun mediaLine(frames: Int, soundSeconds: Int): String? = when {
+        frames <= 0 && soundSeconds <= 0 -> null
+        soundSeconds > 0 -> "$frames frame${if (frames == 1) "" else "s"} and $soundSeconds s of sound will be read tonight, then deleted"
+        else -> "$frames frame${if (frames == 1) "" else "s"} will be read tonight, then deleted"
+    }
+
     fun compose(screen: Screen, ocr: List<String>, link: String?, frames: Int): Result {
         val caption = screen.lines.filter { it.length >= 20 }.maxByOrNull { it.length }
         val title = (caption ?: screen.lines.firstOrNull { it.length >= 6 } ?: ocr.firstOrNull { it.length >= 6 })
