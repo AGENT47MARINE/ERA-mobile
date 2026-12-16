@@ -13,6 +13,8 @@ enum class Purpose(val key: String, val group: Group, val needs: List<String> = 
     IMPORTS("imports", Group.WATCHING),
     /** Tap to scan (R10.1): replaces the always-on screen reader and typed searches. */
     SCAN("scan", Group.WATCHING, listOf("saves")),
+    /** A long-press on the bubble also records the reel's sound, never the microphone (reel pipeline design §7). */
+    SCAN_SOUND("scan_sound", Group.WATCHING, listOf("scan")),
     /** The screenshots folder you pick (R9.6). */
     SCREENSHOTS("screenshots", Group.WATCHING),
     /** ERA's browser reads saved links (R10.4). */

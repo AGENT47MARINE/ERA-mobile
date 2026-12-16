@@ -76,7 +76,7 @@ fun deleteEverything(app: EraApp) {
     val sql = EraSql(app.db)
     sql.tx {
         Purpose.entries.flatMap { Erasure.statements(it) }.forEach { sql.exec(it) }
-        listOf("DELETE FROM model_state", "DELETE FROM frame_queue", "DELETE FROM jobs", "DELETE FROM health", "DELETE FROM events", "DELETE FROM feedback",
+        listOf("DELETE FROM model_state", "DELETE FROM frame_queue", "DELETE FROM media_queue", "DELETE FROM reel_reads", "DELETE FROM jobs", "DELETE FROM health", "DELETE FROM events", "DELETE FROM feedback",
             "DELETE FROM item_vectors", "DELETE FROM phone_files")
             .forEach { sql.exec(it) }
         sql.exec(Erasure.ORPHAN_ITEMS)

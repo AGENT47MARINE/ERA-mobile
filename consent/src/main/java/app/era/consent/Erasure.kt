@@ -15,9 +15,13 @@ object Erasure {
         Purpose.APP_USAGE -> events("usage")
         Purpose.IMPORTS -> events("import")
         // a scan is a save you asked for: withdrawing scans deletes those saves and their cards
-        Purpose.SCAN -> listOf("DELETE FROM cards WHERE save_id IN (SELECT id FROM saves WHERE kind = 'scan')",
+        // queued frames and sound (their files are swept after), and what the night read from them, go before the saves
+        Purpose.SCAN -> listOf("DELETE FROM media_queue WHERE save_id IN (SELECT id FROM saves WHERE kind = 'scan')",
+            "DELETE FROM reel_reads WHERE save_id IN (SELECT id FROM saves WHERE kind = 'scan')",
+            "DELETE FROM cards WHERE save_id IN (SELECT id FROM saves WHERE kind = 'scan')",
             "DELETE FROM collections WHERE save_id IN (SELECT id FROM saves WHERE kind = 'scan')",
             "DELETE FROM saves WHERE kind = 'scan'") + events("scan") + "DELETE FROM model_state WHERE name LIKE 'scan.%'"
+        Purpose.SCAN_SOUND -> listOf("DELETE FROM media_queue WHERE kind = 'sound'", "UPDATE reel_reads SET transcript = NULL, said = NULL")
         Purpose.SCREENSHOTS -> events("ocr") + "DELETE FROM frame_queue"
         Purpose.READ_LINKS -> listOf("UPDATE items SET text_alt = NULL WHERE text_alt LIKE '[page]%'")
         Purpose.FILES -> listOf("DELETE FROM items WHERE app = 'files'", "DELETE FROM phone_files WHERE kind = 'file'",

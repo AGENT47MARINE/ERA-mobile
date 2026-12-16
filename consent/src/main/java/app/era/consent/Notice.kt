@@ -6,7 +6,7 @@ package app.era.consent
  * The Hindi text needs a check by a native speaker before anyone other than the builder installs ERA.
  */
 object Notice {
-    const val VERSION = 4
+    const val VERSION = 5
 
     enum class Lang { EN, HI }
 
@@ -34,7 +34,8 @@ object Notice {
         Purpose.NOTIFICATIONS to Item("Notifications", "Topics and names in notifications from Instagram, Chrome and music apps only. Messaging apps are never read", "To notice what you follow", "90 days"),
         Purpose.APP_USAGE to Item("App usage", "How long you use each app", "For time-of-day profiles and your own wellbeing view", "90 days"),
         Purpose.IMPORTS to Item("Data imports", "The Instagram and Google Takeout files you choose to import", "To start with a profile on day one", "90 days for activity; saves until you delete them"),
-        Purpose.SCAN to Item("Scan with ERA", "Only when you tap the ERA bubble in an app you chose (Instagram, YouTube, Chrome): the text on that screen and screenshots of it every 1.5 seconds for up to 20 seconds, read on the phone. Never password fields; screens marked secure can't be captured", "To save a reel or page with what it shows and says", "Screenshots are dropped at once; the text is kept in the save until you delete it"),
+        Purpose.SCAN to Item("Scan with ERA", "Only when you tap the ERA bubble in an app you chose (Instagram, YouTube, Chrome): the text on that screen and screenshots of it every 1.5 seconds for up to 20 seconds, read on the phone. Never password fields; screens marked secure can't be captured", "To save a reel or page with what it shows and says", "Screenshots are dropped at once, except up to 4 frames per saved reel, kept sealed until ERA reads them that night (3 days at most) and then deleted; the text is kept in the save until you delete it"),
+        Purpose.SCAN_SOUND to Item("Scan sound", "Only when you long-press the ERA bubble: the sound the app is playing, for up to 20 seconds. Never the microphone. Android lists this as microphone access", "To understand what is said in a reel", "Sealed until ERA reads it that night (3 days at most), then deleted; what was said is kept in the save until you delete it"),
         Purpose.SCREENSHOTS to Item("Screenshots folder", "The text in new screenshots in the folder you pick", "To find a screenshot again by what it shows", "The text until you delete it; the pictures stay where they are"),
         Purpose.READ_LINKS to Item("Read links", "The title, description and main text of pages you saved, read by ERA's own browser. The site sees a visit, as when you open the link yourself", "To fill a save with its caption or article", "With the save"),
         Purpose.FILES to Item("Files", "The names and text of documents in folders you pick. ID cards, bank papers and card numbers are not indexed", "To find a document by what is in it", "Until you turn this off; the files themselves stay where they are"),
@@ -55,7 +56,8 @@ object Notice {
         Purpose.NOTIFICATIONS to Item("सूचनाएँ", "केवल Instagram, Chrome और संगीत ऐप की सूचनाओं के विषय और नाम। मैसेजिंग ऐप कभी नहीं पढ़े जाते", "यह जानने के लिए कि आप किसे फ़ॉलो करते हैं", "90 दिन"),
         Purpose.APP_USAGE to Item("ऐप का उपयोग", "आप हर ऐप कितनी देर इस्तेमाल करते हैं", "दिन के समय के अनुसार प्रोफ़ाइल और आपकी अपनी वेलबीइंग झलक के लिए", "90 दिन"),
         Purpose.IMPORTS to Item("डेटा इम्पोर्ट", "Instagram और Google Takeout की वे फ़ाइलें जिन्हें आप इम्पोर्ट करना चुनते हैं", "पहले दिन से ही एक प्रोफ़ाइल के साथ शुरू करने के लिए", "गतिविधि 90 दिन; सेव जब तक आप उन्हें मिटा न दें"),
-        Purpose.SCAN to Item("ERA से स्कैन", "केवल जब आप अपने चुने ऐप (Instagram, YouTube, Chrome) में ERA बबल पर टैप करें: उस स्क्रीन का टेक्स्ट और 20 सेकंड तक हर 1.5 सेकंड पर उसके स्क्रीनशॉट, फ़ोन पर ही पढ़े जाते हैं। पासवर्ड फ़ील्ड कभी नहीं; सुरक्षित स्क्रीन कैप्चर नहीं हो सकतीं", "किसी रील या पेज को उसमें दिखी और कही बातों के साथ सेव करने के लिए", "स्क्रीनशॉट तुरंत हटा दिए जाते हैं; टेक्स्ट सेव में तब तक रहता है जब तक आप उसे न मिटाएँ"),
+        Purpose.SCAN to Item("ERA से स्कैन", "केवल जब आप अपने चुने ऐप (Instagram, YouTube, Chrome) में ERA बबल पर टैप करें: उस स्क्रीन का टेक्स्ट और 20 सेकंड तक हर 1.5 सेकंड पर उसके स्क्रीनशॉट, फ़ोन पर ही पढ़े जाते हैं। पासवर्ड फ़ील्ड कभी नहीं; सुरक्षित स्क्रीन कैप्चर नहीं हो सकतीं", "किसी रील या पेज को उसमें दिखी और कही बातों के साथ सेव करने के लिए", "स्क्रीनशॉट तुरंत हटा दिए जाते हैं, सिवाय हर सेव की गई रील के अधिकतम 4 फ़्रेम के, जो उसी रात ERA के पढ़ने तक (अधिकतम 3 दिन) सील रहते हैं और फिर मिटा दिए जाते हैं; टेक्स्ट सेव में तब तक रहता है जब तक आप उसे न मिटाएँ"),
+        Purpose.SCAN_SOUND to Item("स्कैन की आवाज़", "केवल जब आप ERA बबल को देर तक दबाएँ: ऐप में चल रही आवाज़, 20 सेकंड तक। माइक्रोफ़ोन कभी नहीं। Android इसे माइक्रोफ़ोन की अनुमति के रूप में दिखाता है", "रील में कही गई बात समझने के लिए", "उसी रात ERA के पढ़ने तक (अधिकतम 3 दिन) सील रहती है, फिर मिटा दी जाती है; कही गई बात सेव में तब तक रहती है जब तक आप उसे न मिटाएँ"),
         Purpose.SCREENSHOTS to Item("स्क्रीनशॉट फ़ोल्डर", "आपके चुने फ़ोल्डर के नए स्क्रीनशॉट में लिखा टेक्स्ट", "किसी स्क्रीनशॉट को उसमें दिखी चीज़ से फिर ढूँढने के लिए", "टेक्स्ट जब तक आप न मिटाएँ; तस्वीरें अपनी जगह रहती हैं"),
         Purpose.READ_LINKS to Item("लिंक पढ़ना", "आपके सेव किए पेजों का शीर्षक, विवरण और मुख्य टेक्स्ट, ERA के अपने ब्राउज़र से पढ़ा गया। साइट को एक विज़िट दिखती है, जैसे आप ख़ुद लिंक खोलें", "सेव में उसका कैप्शन या लेख भरने के लिए", "सेव के साथ"),
         Purpose.FILES to Item("फ़ाइलें", "आपके चुने फ़ोल्डरों के दस्तावेज़ों के नाम और टेक्स्ट। पहचान पत्र, बैंक के कागज़ और कार्ड नंबर इंडेक्स नहीं होते", "किसी दस्तावेज़ को उसकी सामग्री से ढूँढने के लिए", "जब तक आप इसे बंद न करें; फ़ाइलें अपनी जगह रहती हैं"),

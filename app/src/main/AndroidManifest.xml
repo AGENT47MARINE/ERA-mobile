@@ -20,6 +20,9 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <!-- Wallet reminders ("Remind me 30 days before") -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Scan sound (reel pipeline): Android requires it for playback capture of another app's sound. The microphone is
+         never recorded; MicLintTest fails the build if any microphone audio source appears in the code. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <!-- Apps a task step may hand you to (Android 11+ package visibility): UPI apps, calendar, messages, dialler, maps -->
     <queries>

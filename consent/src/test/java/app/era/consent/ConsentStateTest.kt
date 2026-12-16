@@ -19,7 +19,7 @@ class ConsentStateTest {
 
     @Test fun withdrawingTheWalletAlsoTakesVaultAndPayments() {
         assertEquals(setOf(Purpose.VAULT, Purpose.PAYMENTS), Purpose.dependents(Purpose.CONTEXT_WALLET))
-        assertEquals(setOf(Purpose.SCAN, Purpose.READ_LINKS), Purpose.dependents(Purpose.SAVES))
+        assertEquals(setOf(Purpose.SCAN, Purpose.READ_LINKS, Purpose.SCAN_SOUND), Purpose.dependents(Purpose.SAVES))
     }
 
     @Test fun everyPurposeHasNoticeTextInBothLanguagesAndAnErasure() {

@@ -1,5 +1,9 @@
 package app.era.android
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,6 +31,12 @@ fun PurposeSwitches(app: EraApp, lang: Notice.Lang) {
     var on by remember { mutableStateOf(app.consent.granted()) }
     var message by remember { mutableStateOf<String?>(null) }
     var confirmOff by remember { mutableStateOf<Purpose?>(null) }
+    // Scan sound needs Android's microphone permission for playback capture (the microphone itself is never recorded)
+    val askMic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) { val missing = app.consent.grant(Purpose.SCAN_SOUND); message = if (missing.isEmpty()) null else "Turn on ${missing.joinToString { Notice.item(it, lang).title }} first." }
+        else message = "Scan sound stays off: Android's microphone permission is needed to record an app's sound."
+        on = app.consent.granted()
+    }
     for (group in Purpose.Group.entries) {
         Text((if (group == Purpose.Group.HELPING) (if (lang == Notice.Lang.EN) "Helping you" else "आपकी मदद")
              else (if (lang == Notice.Lang.EN) "Learning from what you do" else "आपकी गतिविधि से सीखना")).uppercase(),
@@ -38,7 +48,9 @@ fun PurposeSwitches(app: EraApp, lang: Notice.Lang) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(n.title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                         Switch(checked = p in on, onCheckedChange = { want ->
-                            if (want) {
+                            if (want && p == Purpose.SCAN_SOUND && app.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                                askMic.launch(Manifest.permission.RECORD_AUDIO)
+                            } else if (want) {
                                 val missing = app.consent.grant(p)
                                 if (missing.isEmpty() && p == Purpose.AUTOMATIONS) AutomationEngine.schedule(app)
                                 if (missing.isEmpty() && p == Purpose.READ_LINKS) PageReader.soon(app)
