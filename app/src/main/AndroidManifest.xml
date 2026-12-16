@@ -7,6 +7,8 @@
          logs to Google through Google's data transport: its only upload backend is removed below, so those logs are dropped
          on the phone. Plain http is refused (network_security_config). Since R10: ERA's browser opens links you saved, and
          the page reader reads them when "Read links" is on. The one accessibility service is tap to scan (R10.1). -->
+    <!-- M4A app usage: Android's usage access, which you turn on yourself in settings -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- automations: re-arm the alarm after a restart (WorkManager already asks for this) -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -185,6 +187,17 @@
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <!-- M4A: "Pause watching for 1 h" in quick settings -->
+        <service
+            android:name=".PauseTile"
+            android:exported="true"
+            android:icon="@android:drawable/ic_media_pause"
+            android:label="Pause ERA"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
     </application>

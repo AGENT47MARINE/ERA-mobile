@@ -24,6 +24,7 @@ object MediaHousekeeping {
 
     fun now(app: EraApp): Int {
         runCatching { SeenLog.retain(EraSql(app.db), System.currentTimeMillis()) }   // watching events: 90 days
+        runCatching { Load.daily(app) }   // storage and the step-down rule (R9.11)
         return runCatching { app.media.housekeep(System.currentTimeMillis()) }.getOrDefault(0)
     }
 
