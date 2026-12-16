@@ -76,6 +76,12 @@ class MainActivity : Activity() {
             UpiProbe.start(this, vpa) { log(it) }
         }
 
+        // reel pipeline check 1: play a reel in Instagram, come back, tap, allow, switch to Instagram within 2 s
+        button("7 · Sound capture probe (Instagram, 10 s; never the microphone)") {
+            SoundProbe.onResult = { msg -> runOnUiThread { log("sound: $msg") } }
+            SoundProbe.ask(this)
+        }
+
         out = TextView(this).apply {
             setTextIsSelectable(true)
             typeface = Typeface.MONOSPACE
@@ -91,6 +97,7 @@ class MainActivity : Activity() {
     @Deprecated("Activity result API is not used in this throwaway app")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == SoundProbe.REQUEST) { SoundProbe.result(this, resultCode, data); return }
         if (requestCode == UpiProbe.REQUEST) {
             UpiProbe.result(this, payee.text.toString().trim(), resultCode, data) { log(it) }
         }

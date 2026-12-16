@@ -9,6 +9,12 @@
         </intent>
     </queries>
 
+    <!-- Reel pipeline check 1: playback capture needs RECORD_AUDIO; the microphone is never a source -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:allowBackup="false"
         android:icon="@android:drawable/ic_menu_info_details"
@@ -38,5 +44,6 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/a11y_probe" />
         </service>
+        <service android:name=".SoundProbe" android:exported="false" android:foregroundServiceType="mediaProjection" />
     </application>
 </manifest>
