@@ -176,5 +176,16 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <!-- M4A: media sessions and allow-listed notification topics. Only the system can bind it; the user turns it on
+             in Android's notification access settings. It never posts, dismisses or acts on a notification. -->
+        <service
+            android:name=".EraListener"
+            android:exported="true"
+            android:label="ERA"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
     </application>
 </manifest>
