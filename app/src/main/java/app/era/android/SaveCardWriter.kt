@@ -46,7 +46,7 @@ object SaveCardWriter {
             (it["text_alt"] as String?)?.takeIf { t -> t.startsWith(PageReader.MARK) }?.removePrefix(PageReader.MARK))
     }
 
-    private fun store(app: EraApp, saveId: Long, m: SaveCards.Moment, done: Boolean) {
+    internal fun store(app: EraApp, saveId: Long, m: SaveCards.Moment, done: Boolean) {
         val sql = EraSql(app.db)
         sql.tx {
             sql.exec("INSERT OR REPLACE INTO cards(save_id, schema_v, json, quotes, grounded) VALUES (?, 1, ?, ?, ?)",
@@ -72,9 +72,15 @@ object SaveCardWriter {
         if (!app.consent.granted(Purpose.SAVES)) return 0
         val today = LocalDate.now()
         var n = 0
-        for (p in withContext(Dispatchers.IO) { pending(app, rulesOnly = false) }) {
+        // a tapped reel with frames waiting gets its card from ReelReader, which sees the pictures too (reel pipeline design §5.3)
+        val reelsWait = ReelReader.visionReady(app)
+        val framed = if (!reelsWait) emptySet() else withContext(Dispatchers.IO) {
+            EraSql(app.db).rows("SELECT DISTINCT save_id FROM media_queue WHERE kind = 'frame'").map { (it["save_id"] as Number).toLong() }.toSet()
+        }
+        for (p in withContext(Dispatchers.IO) { pending(app, rulesOnly = false) }.filter { it.saveId !in framed }) {
             if (System.currentTimeMillis() >= until) break      // the night's budget is spent; the rest wait for tomorrow
-            val sources = buildMap { put("caption", p.text); p.title?.let { put("page", it) }; p.page?.let { put("page_text", it.take(2500)) } }
+            val said = withContext(Dispatchers.IO) { EraSql(app.db).one("SELECT transcript FROM reel_reads WHERE save_id = ?", p.saveId)?.get("transcript") as String? }
+            val sources = buildMap { put("caption", p.text); p.title?.let { put("page", it) }; p.page?.let { put("page_text", it.take(2500)) }; said?.takeIf { it.isNotBlank() }?.let { put("said", it) } }
             val reply = runCatching { app.ml.get().generateJson(MODEL, SaveCards.prompt(sources, label(p.url), today), SaveCards.SCHEMA, 700) }.getOrNull()
                 ?: break
             if (Regex(""""error"\s*:\s*"(no_runtime|no_model|load_failed)"""").containsMatchIn(reply)) break

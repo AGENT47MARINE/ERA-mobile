@@ -74,8 +74,10 @@ object NightShift {
         val until = start + (b.left * 60_000).toLong()
         val wrote0 = writtenBytes()
         val done = ArrayList<String>()
-        // 1. save cards (rules first, so nothing waits on the model)
+        // 0. tapped reels: their sound, then their frames, in at most half of the night (reel pipeline design §5.2)
         SaveCardWriter.rulesNow(app)
+        runCatching { ReelReader.run(app, minOf(until, ReelReader.budgetUntil(start, b.left))) }.getOrNull()?.takeIf { it.isNotBlank() }?.let { done += it }
+        // 1. save cards (rules first, so nothing waits on the model)
         SaveCardWriter.withModel(app, until).takeIf { it > 0 }?.let { done += "$it cards" }
         // 2. tree readings
         if (System.currentTimeMillis() < until) TreeWork.readAll(app, until).takeIf { it > 0 }?.let { done += "$it readings" }

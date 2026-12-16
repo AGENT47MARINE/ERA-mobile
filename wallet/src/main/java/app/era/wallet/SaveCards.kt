@@ -119,6 +119,32 @@ Reply with JSON only."""
         return kept
     }
 
+    // -- tapped reels read at night with their frames and sound (reel pipeline design §5.3) --------------------------------
+
+    private const val SHORT = 200
+
+    /** [SCHEMA] plus one line on what the frames show and one on what is said. */
+    val REEL_SCHEMA: String = JSONObject(SCHEMA).apply {
+        put("required", getJSONArray("required").put("shown").put("said"))
+        getJSONObject("properties").put("shown", JSONObject().put("type", "string").put("maxLength", SHORT))
+            .put("said", JSONObject().put("type", "string").put("maxLength", SHORT))
+    }.toString()
+
+    /** [prompt] for a reel whose [frames] pictures come first; [sources]"said" is the transcript of its sound, if any. */
+    fun reelPrompt(sources: Map<String, String>, frames: Int, sharedFrom: String, today: LocalDate): String = buildString {
+        append("The $frames pictures above are frames of the reel, in order. In \"shown\" say in one line what they show; " +
+            "in \"said\" say in one line what is spoken (empty if no transcript).\n\n")
+        append(prompt(sources, sharedFrom, today))
+        sources["said"]?.trim()?.takeIf { it.isNotEmpty() }?.let { append("\n\n[SPOKEN (transcript of the reel's sound)]\n").append(if (it.length > 2200) it.take(2199) + "…" else it) }
+    }
+
+    /** The card (grounded as in [fromModel]), what the frames show, and what is said; null when unusable. */
+    fun fromReel(reply: String, sources: Map<String, String>, writer: String): Triple<Moment, String, String>? {
+        val m = fromModel(reply, sources, writer) ?: return null
+        val raw = runCatching { JSONObject(reply) }.getOrNull() ?: return null
+        return Triple(m, raw.optString("shown").trim().take(SHORT), raw.optString("said").trim().take(SHORT))
+    }
+
     /** The model's reply, grounded; null when it isn't a usable card. */
     fun fromModel(reply: String, sources: Map<String, String>, writer: String): Moment? {
         val raw = runCatching { JSONObject(reply) }.getOrNull() ?: return null
