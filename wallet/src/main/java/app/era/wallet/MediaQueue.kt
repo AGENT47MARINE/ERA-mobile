@@ -54,6 +54,18 @@ class MediaQueue(private val sql: Sql, private val dir: File, private val wrapKe
         return old.size
     }
 
+    /**
+     * Runs outside the night too (final review #1): expired media, media of saves that no longer exist, and stray files.
+     * Returns how many rows went.
+     */
+    fun housekeep(now: Long): Int {
+        val expired = expire(now)
+        val orphans = sql.rows("SELECT DISTINCT save_id FROM media_queue WHERE save_id NOT IN (SELECT id FROM saves)").map { (it["save_id"] as Number).toLong() }
+        orphans.forEach { destroy(it) }
+        sweep()
+        return expired + orphans.size
+    }
+
     /** Files no row points to (left by an erase or a crash): useless without their key, deleted anyway. */
     fun sweep(): Int {
         val known = sql.rows("SELECT path FROM media_queue").map { File(it["path"] as String).canonicalPath }.toSet()

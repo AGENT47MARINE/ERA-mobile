@@ -230,4 +230,16 @@ class BrainTest {
         assertEquals(mapOf("slowtravelindia" to "Chrome and Instagram"), b.crossApp(s, now))
         assertEquals(1, sql.rows("SELECT * FROM entities WHERE score = 1.5").size)
     }
+
+    // Final review #2: deleting one save also deletes its queued reel media rows and what was read from them
+    @Test fun forgetSaveTakesReelMedia() {
+        val sql = JdbcSql.fresh()
+        sql.exec("INSERT INTO items(id, app, item_key) VALUES (1, 'instagram', 'k')")
+        sql.exec("INSERT INTO saves(id, item_id, status, kind) VALUES (9, 1, 'queued', 'scan')")
+        sql.exec("INSERT INTO media_queue(save_id, kind, path, created) VALUES (9, 'frame', 'x', 0)")
+        sql.exec("INSERT INTO reel_reads(save_id, transcript) VALUES (9, 'hello')")
+        brain(sql).forgetSave(9)
+        assertEquals(0, sql.rows("SELECT * FROM media_queue").size)
+        assertEquals(0, sql.rows("SELECT * FROM reel_reads").size)
+    }
 }

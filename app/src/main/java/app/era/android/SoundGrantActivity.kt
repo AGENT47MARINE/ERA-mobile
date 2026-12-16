@@ -15,8 +15,7 @@ class SoundGrantActivity : ComponentActivity() {
         val pkg = intent.getStringExtra(EXTRA_PKG)
         val data = r.data
         if (r.resultCode == Activity.RESULT_OK && data != null && pkg != null) {
-            SoundCaptureService.start(this, r.resultCode, data, pkg)
-            ScanService.instance?.startWithSound(pkg)
+            SoundCaptureService.start(this, r.resultCode, data, pkg)   // it starts the scan once recording has begun
         }
         finish()
     }

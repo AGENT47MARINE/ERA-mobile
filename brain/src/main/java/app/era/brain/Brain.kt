@@ -413,6 +413,9 @@ class Brain(
         sql.tx {
             val item = (sql.one("SELECT item_id FROM saves WHERE id = ?", saveId)?.get("item_id") as Number?)?.toLong()
             sql.exec("DELETE FROM cards WHERE save_id = ?", saveId)
+            // a tapped reel's queued frames and sound (their files are swept by MediaQueue.housekeep) and what was read from them
+            sql.exec("DELETE FROM media_queue WHERE save_id = ?", saveId)
+            sql.exec("DELETE FROM reel_reads WHERE save_id = ?", saveId)
             sql.exec("DELETE FROM tree_dots WHERE kind = 'save' AND ref = ?", saveId.toString())
             sql.exec("DELETE FROM feedback WHERE target_kind = 'save' AND target_id = ?", saveId)
             sql.exec("DELETE FROM saves WHERE id = ?", saveId)

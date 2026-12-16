@@ -68,6 +68,7 @@ object NightShift {
     /** Runs the queue inside the budget. Returns what it did, for the health panel and the log. */
     suspend fun run(app: EraApp): String = withContext(Dispatchers.IO) {
         val day = LocalDate.now().toEpochDay()
+        runCatching { app.media.housekeep(System.currentTimeMillis()) }   // the 3-day limit holds even on a spent night
         val b = budget(app, day)
         if (b.left <= 0.0) return@withContext "budget spent"
         val start = System.currentTimeMillis()

@@ -60,4 +60,17 @@ class MediaQueueTest {
         q.put(5, "sound", byteArrayOf(1), 18.0)
         assertEquals(3 to 18.0, q.summary(5))
     }
+
+    // Final review #1, #2: housekeeping outside the night drops expired media and media of saves that no longer exist
+    @Test fun housekeepDropsExpiredAndOrphans() {
+        val now = 1_000_000_000_000L
+        sql.exec("INSERT INTO saves(id, item_id, status, kind) VALUES (6, 1, 'queued', 'scan')")
+        q.put(5, "frame", byteArrayOf(1), now = now)                       // save 5 was deleted
+        q.put(6, "frame", byteArrayOf(2), now = now - MediaQueue.MAX_AGE_MS - 1)   // too old
+        q.put(6, "sound", byteArrayOf(3), 2.0, now = now)                  // keeps
+        val orphanPath = q.forSave(5, "frame").single().path
+        q.housekeep(now)
+        assertEquals(listOf("sound"), sql.rows("SELECT kind FROM media_queue").map { it["kind"] })
+        assertFalse(File(orphanPath).exists())
+    }
 }

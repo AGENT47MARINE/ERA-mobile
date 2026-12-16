@@ -51,9 +51,14 @@ object ReelReader {
             if (System.currentTimeMillis() >= until) break
             val wav = runCatching { q.open(e) }.getOrNull()
             if (wav == null) { q.destroy(e.saveId, MediaQueue.SOUND); continue }
-            val reply = runCatching { app.ml.get().generateMedia("asr", "Transcribe the speech in this audio.", "", SPEECH_TOKENS, MediaPipe.send(listOf(wav))) }.getOrNull()
+            if (!stillWanted(app, sql, e.saveId, Purpose.SCAN_SOUND)) { q.destroy(e.saveId, MediaQueue.SOUND); continue }
+            q.bump(e)          // counted before the call: a process killed mid-read still uses up a try
+            val fds = MediaPipe.send(listOf(wav))
+            val reply = try { runCatching { app.ml.get().generateMedia("asr", "Transcribe the speech in this audio.", "", SPEECH_TOKENS, fds) }.getOrNull() }
+                finally { fds.forEach { runCatching { it.close() } } }
             val code = reply?.let { errorCode(it) }
             when {
+                !stillWanted(app, sql, e.saveId, Purpose.SCAN_SOUND) -> q.destroy(e.saveId, MediaQueue.SOUND)   // withdrawn or deleted meanwhile
                 reply != null && code == null -> {
                     sql.exec("INSERT INTO reel_reads(save_id, transcript) VALUES (?, ?) ON CONFLICT(save_id) DO UPDATE SET transcript = excluded.transcript",
                         e.saveId, transcript(reply))
@@ -61,7 +66,7 @@ object ReelReader {
                 }
                 code == "no_model" || code == "no_runtime" -> q.destroy(e.saveId, MediaQueue.SOUND)   // no speech model: nothing to wait for
                 e.attempts + 1 >= MediaQueue.MAX_ATTEMPTS -> q.destroy(e.saveId, MediaQueue.SOUND)
-                else -> q.bump(e)
+                else -> Unit   // already counted; tried again next night
             }
         }
 
@@ -88,10 +93,14 @@ object ReelReader {
                     (row["transcript"] as String?)?.takeIf { it.isNotBlank() }?.let { put("said", it) }
                 }
                 val prompt = SaveCards.reelPrompt(sources, frames.size, SaveCardWriter.label(row["url"] as String?), today)
-                val reply = runCatching { app.ml.get().generateMedia(set, prompt, SaveCards.REEL_SCHEMA, CARD_TOKENS, MediaPipe.send(frames)) }.getOrNull()
+                entries.forEach { q.bump(it) }   // counted before the call, as above
+                val fds = MediaPipe.send(frames)
+                val reply = try { runCatching { app.ml.get().generateMedia(set, prompt, SaveCards.REEL_SCHEMA, CARD_TOKENS, fds) }.getOrNull() }
+                    finally { fds.forEach { runCatching { it.close() } } }
                 val code = reply?.let { errorCode(it) }
                 val card = if (reply != null && code == null) SaveCards.fromReel(reply, sources, set) else null
                 when {
+                    !stillWanted(app, sql, saveId, Purpose.SCAN) -> q.destroy(saveId, MediaQueue.FRAME)   // withdrawn or deleted meanwhile
                     card != null -> {
                         SaveCardWriter.store(app, saveId, card.first, done = true)
                         sql.exec("INSERT INTO reel_reads(save_id, shown, said) VALUES (?, ?, ?) ON CONFLICT(save_id) DO UPDATE SET shown = excluded.shown, said = excluded.said",
@@ -100,12 +109,16 @@ object ReelReader {
                     }
                     code == "no_model" || code == "no_runtime" -> { app.db.count("reel.no_model"); break }   // frames wait (they expire)
                     entries.maxOf { it.attempts } + 1 >= MediaQueue.MAX_ATTEMPTS -> q.destroy(saveId, MediaQueue.FRAME)
-                    else -> entries.forEach { q.bump(it) }
+                    else -> Unit
                 }
             }
         }
         return listOfNotNull(heard.takeIf { it > 0 }?.let { "$it reel sounds" }, read.takeIf { it > 0 }?.let { "$it reels" }).joinToString(", ")
     }
+
+    /** The purpose is still granted and the save still exists: checked again right before anything is written. */
+    private fun stillWanted(app: EraApp, sql: EraSql, saveId: Long, p: Purpose): Boolean =
+        app.consent.granted(Purpose.SCAN) && app.consent.granted(p) && sql.one("SELECT 1 AS x FROM saves WHERE id = ?", saveId) != null
 
     private fun errorCode(reply: String): String? = Regex(""""error"\s*:\s*"([a-z_]+)"""").find(reply.take(200))?.groupValues?.get(1)
         ?.takeIf { reply.trimStart().startsWith("{") && reply.length < 400 }

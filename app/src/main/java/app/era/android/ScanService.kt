@@ -83,7 +83,7 @@ class ScanService : AccessibilityService() {
 
     override fun onInterrupt() {}
 
-    override fun onDestroy() { if (instance === this) instance = null; hideBubble(); scope.cancel(); super.onDestroy() }
+    override fun onDestroy() { if (instance === this) instance = null; SoundCaptureService.Recorder.stop(); hideBubble(); scope.cancel(); super.onDestroy() }
 
     /** Scan is on only while its purpose is granted (and ERA is set up). */
     private fun allowed() = era.setupDone && era.consent.granted(Purpose.SCAN)

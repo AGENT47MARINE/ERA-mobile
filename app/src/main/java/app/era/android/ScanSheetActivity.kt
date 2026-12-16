@@ -43,7 +43,7 @@ class ScanSheetActivity : ComponentActivity() {
     private var link by mutableStateOf("")
     private var clipChecked = false
     private var dropMedia by mutableStateOf(false)
-    private var saved = false
+    private val gate = SheetGate()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -80,7 +80,7 @@ class ScanSheetActivity : ComponentActivity() {
                                     style = MaterialTheme.typography.bodySmall)
                             }
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                                TextButton(onClick = { ScanSession.pending = null; finish() }) { Text("Discard") }
+                                TextButton(onClick = { if (gate.discard()) { ScanSession.pending = null; finish() } }) { Text("Discard") }
                                 GoButton("Save") { save(title) }
                             }
                         }
@@ -88,6 +88,12 @@ class ScanSheetActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    /** Leaving without Save drops the scan, frames and sound included (they were only in memory). */
+    override fun onDestroy() {
+        if (scan != null && gate.leave() && ScanSession.pending === scan) ScanSession.pending = null
+        super.onDestroy()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -103,8 +109,7 @@ class ScanSheetActivity : ComponentActivity() {
         val url = link.takeIf { it.isNotBlank() }?.let { ScanText.linkIn(it, true) }
         val r = ScanText.compose(p.screen, p.ocr, url, p.frames)
         val app = era
-        if (saved) return
-        saved = true
+        if (!gate.save()) return
         val keep = if (dropMedia) emptyList() else p.keep
         val sound = if (dropMedia || !app.consent.granted(Purpose.SCAN_SOUND)) null else p.sound
         thread(name = "era-scan") {

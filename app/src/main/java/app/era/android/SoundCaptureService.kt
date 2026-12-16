@@ -41,6 +41,11 @@ class SoundCaptureService : Service() {
         val uid = runCatching { packageManager.getApplicationInfo(pkg, 0).uid }.getOrNull()
         if (uid == null || !Recorder.start(projection, uid)) { projection.stop(); stopSelf(); return START_NOT_STICKY }
         current = this
+        // the scan starts only now that sound is being recorded; with no scan service there is nothing to record for
+        val scan = ScanService.instance
+        if (scan == null) Recorder.stop() else scan.startWithSound(pkg)
+        // never longer than a scan, whatever happens to the scan service
+        android.os.Handler(mainLooper).postDelayed({ Recorder.stop() }, ScanService.MAX_MS + 10_000)
         return START_NOT_STICKY
     }
 
@@ -71,6 +76,7 @@ class SoundCaptureService : Service() {
                     .setBufferSizeInBytes(AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT) * 4).build()
             }.getOrNull() ?: return false
             if (r.state != AudioRecord.STATE_INITIALIZED) { r.release(); return false }
+            record?.release(); projection?.stop()          // an old recording that was never stopped
             pcm.reset(); record = r; projection = p; running = true
             r.startRecording()
             val max = (RATE * 2L * ScanService.MAX_MS / 1000).toInt()
@@ -80,6 +86,7 @@ class SoundCaptureService : Service() {
                     val n = r.read(buf, 0, buf.size)
                     if (n <= 0) break
                     synchronized(pcm) { if (pcm.size() < max) pcm.write(buf, 0, minOf(n, max - pcm.size())) }
+                    if (pcm.size() >= max) break
                 }
             }, "era-scan-sound").apply { start() }
             return true
