@@ -95,6 +95,9 @@ class Keys(private val context: Context) {
 
     fun widgetKey(): SecretKey = ks.getKey(WIDGET, null) as SecretKey? ?: newWrapKey(WIDGET)
 
+    /** Wraps each queued reel frame's or sound clip's own key (reel pipeline design §7). No unlock: the night shift reads them. */
+    fun mediaWrapKey(): SecretKey = ks.getKey(MEDIA_WRAP, null) as SecretKey? ?: newWrapKey(MEDIA_WRAP)
+
     private fun newWrapKey(alias: String = DB_WRAP): SecretKey = strongBoxOrNot { strong ->
         KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEYSTORE).apply {
             init(KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
@@ -132,5 +135,6 @@ class Keys(private val context: Context) {
         const val OUTSIDE_LOG = "era.outside.log"
         const val WIDGET = "era.widget"
         const val JOBS = "era.jobs"
+        const val MEDIA_WRAP = "era.media.wrap"
     }
 }

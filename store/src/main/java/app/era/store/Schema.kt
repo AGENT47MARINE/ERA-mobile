@@ -6,7 +6,7 @@ package app.era.store
  * migration in [EraDb].
  */
 object Schema {
-    const val VERSION = 5
+    const val VERSION = 6
 
     /** Changes per version, applied in order by [EraDb.onUpgrade]; a fresh install runs [v1] then all of these. */
     val migrations: Map<Int, List<String>> = mapOf(
@@ -49,6 +49,13 @@ object Schema {
             "CREATE INDEX pf_state ON phone_files(state)",
             "CREATE TABLE item_vectors (item_id INTEGER PRIMARY KEY, src TEXT, v BLOB)",
             "CREATE TRIGGER items_vec_ad AFTER DELETE ON items BEGIN DELETE FROM item_vectors WHERE item_id = old.id; END",
+        ),
+        // v6 (16 Dec 2026, reel pipeline design): sealed frames and sound of tapped reels, read at night, and what was read
+        6 to listOf(
+            """CREATE TABLE media_queue (id INTEGER PRIMARY KEY, save_id INTEGER, kind TEXT, path TEXT, wrapped_key BLOB,
+                seconds REAL, created INTEGER, attempts INTEGER DEFAULT 0)""",
+            "CREATE INDEX mq_save ON media_queue(save_id)",
+            "CREATE TABLE reel_reads (save_id INTEGER PRIMARY KEY, transcript TEXT, shown TEXT, said TEXT)",
         ),
     )
 

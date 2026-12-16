@@ -121,7 +121,7 @@ object DbCopy {
     /** Columns that only this phone's Keystore can open: worthless elsewhere, so never put in a backup. */
     val KEYSTORE_COLUMNS = mapOf("vault_cards" to setOf("number_sealed"), "vault_values" to setOf("value_sealed"))
     /** Not backed up at all: screen frames waiting to be read are short-lived and large. */
-    val SKIP_TABLES = setOf("frame_queue")
+    val SKIP_TABLES = setOf("frame_queue", "media_queue")
     private const val PAGE = 400
 
     fun tables(db: Sql): List<Pair<String, String>> =
