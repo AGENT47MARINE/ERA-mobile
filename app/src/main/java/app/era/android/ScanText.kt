@@ -89,6 +89,9 @@ object ScanText {
         else -> "$frames frame${if (frames == 1) "" else "s"} will be read tonight, then deleted"
     }
 
+    /** The night's reel reading, for You → Tap to scan (reel pipeline design, health counters). */
+    fun reelLine(read: Int, without: Int): String = "Reels read last night: $read · read without pictures or sound: $without"
+
     fun compose(screen: Screen, ocr: List<String>, link: String?, frames: Int): Result {
         val caption = screen.lines.filter { it.length >= 20 }.maxByOrNull { it.length }
         val title = (caption ?: screen.lines.firstOrNull { it.length >= 6 } ?: ocr.firstOrNull { it.length >= 6 })

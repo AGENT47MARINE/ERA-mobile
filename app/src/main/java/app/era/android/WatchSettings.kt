@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import app.era.consent.Purpose
+import app.era.wallet.EraSql
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -64,6 +65,14 @@ fun ScanSettings() {
             }
             Text("Banking, payment and password apps can't be added. Screens an app marks as secure are never captured.",
                 style = MaterialTheme.typography.bodySmall)
+            Text(if (app.consent.granted(Purpose.SCAN_SOUND)) "Long-press the bubble to scan with the reel's sound (Android asks each time)."
+                 else "Turn on “Scan sound” in the consent centre to long-press the bubble and include what is said.", style = MaterialTheme.typography.bodySmall)
+            val reels = remember(tick) {
+                val day = java.time.LocalDate.now().toEpochDay()
+                fun v(key: String) = runCatching { (EraSql(app.db).one("SELECT SUM(value) AS v FROM health WHERE key = ? AND day >= ?", key, day - 1)?.get("v") as Number?)?.toInt() }.getOrNull() ?: 0
+                ScanText.reelLine(v("reel.read"), v("reel.expired") + v("reel.no_model"))
+            }
+            Text(reels, style = MaterialTheme.typography.bodySmall)
         }
     }
 }

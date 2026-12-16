@@ -79,6 +79,7 @@ fun PurposeSwitches(app: EraApp, lang: Notice.Lang) {
                 (if (also.isEmpty()) "" else " It also turns off: ${also.joinToString { Notice.item(it, lang).title }}, and deletes their data.")) },
             confirmButton = { TextButton(onClick = {
                 app.consent.withdraw(p, erase = true) { q -> beforeErase(app, q) }
+                runCatching { app.media.sweep() }          // files of erased frames and sound (their keys went with the rows)
                 on = app.consent.granted(); confirmOff = null
             }) { Text("Turn off and delete") } },
             dismissButton = { TextButton(onClick = { confirmOff = null }) { Text("Keep it on") } },
